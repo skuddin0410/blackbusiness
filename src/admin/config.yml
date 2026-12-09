@@ -1,0 +1,50 @@
+# Editor settings for the "Add articles" screen (/admin/)
+backend:
+  name: github
+  repo: skuddin0410/blackbusiness
+  branch: main
+site_url: https://blackbusinessmagazine.ca
+display_url: https://blackbusinessmagazine.ca
+logo_url: https://blackbusinessmagazine.ca/assets/logo.png
+media_folder: src/images/uploads
+public_folder: /images/uploads
+publish_mode: editorial_workflow
+collections:
+  - name: posts
+    label: Articles
+    label_singular: Article
+    folder: src/posts
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} – {{date | date('YYYY-MM-DD')}}"
+    sortable_fields: [date, title, author]
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Publish date, name: date, widget: datetime}
+      - {label: Author, name: author, widget: select, options: ["Sk Uddin", "Maheen Bari", "Kripa Anand", "Norman Musengimana", "Dwania McLarty-Peele"]}
+      - {label: Categories, name: categories, widget: select, multiple: true, options: ["2SLGBTQI", "Artificial intelligence", "Automation", "Black Businesses", "Black Canadians", "Black Entrepreneurs", "Black Entrepreneurship", "Black tech", "Brand", "Business", "Business Growth", "Business Woman of the Month", "Community", "Cybersecurity", "Digital Transformation", "Economic", "Email Interview", "Export", "Finance", "Funding", "Homeownership", "Innovation", "Insurance", "Investment", "Investors", "Latest News", "Ownership", "Podcast", "Procurement", "Real Estate", "Small Business", "Startup", "Supply", "Tax", "Tech", "Trade", "Uncategorized", "Women Entrepreneurs"]}
+      - {label: Tags, name: postTags, widget: list, required: false, hint: "Optional. Example: December 2026"}
+      - {label: Main image, name: image, widget: image, hint: "Shown at the top and when shared on social media. Wide photos work best."}
+      - {label: Image description, name: imageAlt, widget: string, hint: "Describe the photo in a few words, for people who can't see it."}
+      - {label: Short summary (for Google), name: description, widget: text, hint: "1 or 2 sentences, under 155 characters."}
+      - {label: Article text, name: body, widget: markdown}
+  - name: pages
+    label: Pages
+    folder: src/pages
+    create: false
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Short summary (for Google), name: description, widget: text}
+      - {label: Page text, name: body, widget: markdown}
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/events
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Event name, name: title, widget: string}
+      - {label: Event date, name: eventDate, widget: datetime}
+      - {label: City or online, name: city, widget: string}
+      - {label: Registration link, name: link, widget: string, required: false}
+      - {label: Details, name: body, widget: markdown}

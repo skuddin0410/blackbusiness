@@ -1,0 +1,1 @@
+<a class="card" href="{{ p.url }}" style="display:block"><span class="thumb">{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.imageAlt }}" loading="lazy">{% endif %}</span><h3>{{ p.data.title }}</h3><div class="meta">{{ p.data.author }} · {{ p.date | nice }}</div></a>

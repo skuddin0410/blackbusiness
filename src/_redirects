@@ -1,0 +1,20 @@
+# Old WordPress image addresses -> new image folder
+/wp-content/uploads/*   /images/:splat   301
+# Old sitemaps -> new sitemap
+/sitemap_index.xml      /sitemap.xml     301
+/wp-sitemap.xml         /sitemap.xml     301
+/post-sitemap.xml       /sitemap.xml     301
+/page-sitemap.xml       /sitemap.xml     301
+/wp-sitemap-*           /sitemap.xml     301
+# RSS feed (same address as before)
+/feed                   /feed/index.xml  200
+/feed/                  /feed/index.xml  200
+/*/feed/                /feed/index.xml  200
+# Removed test post
+/test-post-99693b1c-9e6e-4447-a471-57277fcf5d3f-3aa9aa45f3d4a226/  /  301
+# Old homepage item and WordPress admin addresses (no longer exist)
+/homepage/              /                301
+/wp-admin/*             /                301
+/wp-login.php           /                301
+/wp-json/*              /                301
+/xmlrpc.php             /                301

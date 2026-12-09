@@ -1,0 +1,19 @@
+{
+  "name": "Black Business Magazine",
+  "url": "https://blackbusinessmagazine.ca",
+  "tagline": "Stories, insights and resources for Black entrepreneurs across Canada",
+  "group": "CanadianSME Media Group",
+  "accent": "#f9ad32",
+  "email": "info@blackbusinessmagazine.ca",
+  "social": {
+    "facebook": "https://www.facebook.com/people/Black-Business-Magazine-Canada/61586410600642/",
+    "instagram": "https://www.instagram.com/blackbusinessmagazinecanada/",
+    "linkedin": "https://www.linkedin.com/company/canadiansme-black-business-magazine/"
+  },
+  "menu": [
+    ["Home", "/"], ["About Us", "/about-us/"], ["Black Entrepreneurs", "/category/black-entrepreneurs/"], ["Resources", "/resources/"],
+    ["Interview", "/category/email-interview/"], ["Women Entrepreneurs", "/category/women-entrepreneurs/"], ["Podcast", "/podcast/"],
+    ["Events", "/events/"], ["Latest News", "/category/latest-news/"], ["Advertise", "/advertise-with-us/"], ["Contact Us", "/contact-us/"]
+  ],
+  "magazine": "https://issuu.com/canadiansme"
+}

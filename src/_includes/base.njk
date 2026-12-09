@@ -1,0 +1,65 @@
+{%- set pageTitle = seoTitle or (title ~ " – " ~ site.name) -%}
+{%- set pageDesc = description or site.tagline -%}
+{%- set shareImg = (image or "/assets/logo.png") | absurl(site.url) -%}
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
+<meta property="og:image" content="{{ shareImg }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ shareImg }}">
+{%- if date and layout == 'post.njk' %}
+<meta property="article:published_time" content="{{ date | iso }}">
+{%- endif %}
+<link rel="icon" href="/assets/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+{%- block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+{%- set hot = collections.posts | first %}
+<div class="topbar"><div class="wrap">
+  <div class="hot"><span class="badge">WHAT'S HOT</span>{% if hot %}<a href="{{ hot.url }}">{{ hot.data.title }}</a>{% endif %}</div>
+  <div class="social"><a href="{{ site.social.facebook }}" rel="noopener" target="_blank">Facebook</a><a href="{{ site.social.instagram }}" rel="noopener" target="_blank">Instagram</a><a href="{{ site.social.linkedin }}" rel="noopener" target="_blank">LinkedIn</a><a class="btn" style="padding:6px 14px" href="/subscription/">Subscribe</a></div>
+</div></div>
+<header class="masthead"><div class="wrap">
+  <a class="logo" href="/" aria-label="{{ site.name }} home"><img src="/assets/logo.png" alt="{{ site.name }}" width="300" height="74"></a>
+  <div class="adslot"><a href="/advertise-with-us/">Your banner here (728×90) · Advertise with us</a></div>
+</div></header>
+<nav class="main" aria-label="Main"><div class="wrap">
+  {%- for m in site.menu %}<a href="{{ m[1] }}">{{ m[0] }}</a>{% endfor %}
+  <form action="/search/" method="get" role="search"><label class="sr" for="q">Search</label><input id="q" type="search" name="q" placeholder="Search articles"></form>
+</div></nav>
+<main id="content">
+{% block content %}{{ content | safe }}{% endblock %}
+</main>
+<section class="wrap sec">
+  <form class="news" name="newsletter" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company">
+    <input type="hidden" name="form-name" value="newsletter"><p class="sr"><label>Leave empty <input name="company"></label></p>
+    <div><div class="serif" style="font-size:24px;font-weight:700">Get the newsletter</div><div style="font-size:14px">Stories, funding news and events for Black entrepreneurs.</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>Email<input type="email" name="email" required placeholder="you@company.com"></label><button class="btn dark" type="submit">Subscribe</button></div>
+  </form>
+</section>
+<footer class="site">
+  <div class="wrap g4">
+    <div><img src="/assets/logo.png" alt="{{ site.name }}" width="220" height="54" style="width:220px;height:auto"><div style="margin-top:10px">Part of the {{ site.group }} family.</div><div style="margin-top:6px"><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
+    <div class="cols"><a href="/about-us/">About Us</a><a href="/our-authors/">Our Authors</a><a href="/contact-us/">Contact Us</a><a href="/events/">Events</a></div>
+    <div class="cols"><a href="/advertise-with-us/">Advertise With Us</a><a href="/podcast/">Podcast</a><a href="/resources/">Resources</a><a href="/subscription/">Subscribe</a></div>
+    <div class="cols"><a href="{{ site.social.facebook }}" rel="noopener">Facebook</a><a href="{{ site.social.instagram }}" rel="noopener">Instagram</a><a href="{{ site.social.linkedin }}" rel="noopener">LinkedIn</a><a href="/feed/">RSS feed</a></div>
+  </div>
+  <div class="wrap base">© 2026 {{ site.name }} · {{ site.group }}. All rights reserved.</div>
+</footer>
+</body>
+</html>

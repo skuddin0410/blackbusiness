@@ -1,0 +1,49 @@
+---
+title: "Edward Anassah: Turning Stories into Hope and Belonging"
+seoTitle: "Edward Anassah: Turning Stories into Hope and Belonging – Black Business Magazine"
+description: "In an exclusive interview with Black Business Magazine, Edward Anassah, Founder of Humble Beginning Stories and the Canadian Global Awards, shares how he…"
+date: "2026-07-24T04:37:36"
+modified: "2026-07-24T08:36:43"
+author: "Sk Uddin"
+categories: ["Email Interview"]
+postTags: ["July 2026"]
+image: "/images/2026/07/Edward-Anassah-1.jpg"
+imageAlt: "Edward Anassah: Turning Stories into Hope and Belonging"
+permalink: "/edward-anassah-turning-stories-into-hope-and-belonging/"
+layout: "post.njk"
+---
+<p><em>In an exclusive interview with Black Business Magazine, Edward Anassah, Founder of Humble Beginning Stories and the Canadian Global Awards, shares how he has turned storytelling into a powerful tool for inclusion, mentorship, and opportunity. From his roots in Accra, Ghana, to building a career across multiple Government of Canada institutions, Edward has consistently focused on elevating underrepresented voices.</em></p>
+<p><strong>Interview By SK Uddin</strong></p>
+<p><em>Edward Anassah is the Founder of Humble Beginning Stories (HBS) and the Canadian Global Awards, global platforms dedicated to amplifying the voices of entrepreneurs, innovators, and changemakers whose journeys often go unheard. Born and raised in Accra, Ghana, Edward became the first person in his family to graduate from university, a milestone rooted in years of sacrifice, perseverance, and quiet determination.</em></p>
+<p><em>His journey has taken him across Ghana, the United States, and Canada, where he has built a career within several Government of Canada institutions, including the Canada Revenue Agency, Canada Border Services Agency, Innovation, Science and Economic Development Canada, Shared Services Canada, Elections Canada, and Public Services and Procurement Canada. His work focuses on user experience research, service design, stakeholder engagement, and digital transformation.</em></p>
+<figure><img alt="" height="576" loading="lazy" src="/images/2026/07/45.jpg" width="1024"><figcaption>Image Courtesy: Edward Anassah</figcaption></figure>
+<p><strong>You were the first in your family to graduate from university and went on to build a career across multiple Government of Canada institutions while founding Humble Beginning Stories in 2017. What personal experiences led you to create a storytelling platform focused specifically on underrepresented entrepreneurs and changemakers?</strong></p>
+<p>My journey to creating Humble Beginning Stories was shaped by both personal experience and observation. Growing up in Ghana and later navigating life in the United States and Canada, I experienced firsthand how difficult it can be to build networks, access mentorship, and find a sense of belonging in unfamiliar environments.</p>
+<p>As I progressed in my career, I met countless entrepreneurs, newcomers, and community leaders doing remarkable work, yet many struggled to gain visibility because they lacked access to platforms that could amplify their stories. I realized that success is often celebrated, but the struggles, sacrifices, and resilience behind it are rarely shared.</p>
+<p>The idea for Humble Beginning Stories emerged from a simple belief: everyone has a story worth telling, and those stories can inspire others to keep going. I wanted to create a platform that highlighted not only achievements but also the challenges and lessons that shape people along the way.</p>
+<p>My own experiences with loss, resilience, and rebuilding reinforced that mission. Storytelling became more than content—it became a way to create connection, foster belonging, and remind people that they are not alone in their journey.</p>
+<hr>
+<p><strong>Humble Beginning Stories and the Canadian Global Awards have now featured and recognized more than 500 people globally, turning individual stories into visibility, mentorship, and new opportunities. How do you intentionally design your ecosystem so that storytelling leads to real‑world impact and not just a moment of online celebration?</strong></p>
+<p>One of the greatest lessons I have learned is that being seen can be transformational. Many entrepreneurs, immigrants, and community leaders spend years working quietly, often without recognition, support, or encouragement. Over time, that invisibility can create self-doubt and isolation.</p>
+<p>When someone shares their story publicly and receives positive feedback, something powerful happens. They begin to realize that their experiences matter and that their journey has value beyond their immediate circle.</p>
+<p>I have witnessed people gain confidence, build new relationships, and rediscover belief in themselves simply because someone took the time to listen and share their story. For immigrants in particular, visibility can create a sense of belonging. It reminds them that their contributions are meaningful and that they have a place within the broader community.</p>
+<p>This belief became even more personal after losing both of my parents during the COVID-19 pandemic and, a few years later, my only sister. Those losses changed me profoundly. They reminded me how fragile life is and how important it is to acknowledge, celebrate, and learn from the journeys of others while we have the opportunity. My parents hard work, sacrifices, and unwavering belief in education created the foundation for everything I have achieved. Their example continues to ground me and fuels my commitment to helping others share their stories and create lasting impact.</p>
+<p>These moments have taught me that storytelling is fundamentally about human connection. People do not just want to be recognized for what they have achieved; they want to know that they are understood. When individuals feel seen, they become more confident in sharing their gifts, and entire communities benefit from that confidence and participation.</p>
+<figure><img alt="" height="576" loading="lazy" src="/images/2026/07/46.jpg" width="1024"><figcaption>Image Courtesy: Edward Anassah</figcaption></figure>
+<p><strong>Alongside Humble Beginning Stories, you co‑founded Barrhaven Community Soccer and remain active in public service and awards judging. How do you balance government work, entrepreneurship, and community leadership—and what connects all of these roles for you?</strong></p>
+<p>While government service, entrepreneurship, community leadership, and awards judging may appear different on the surface, they are all connected by one purpose: creating better outcomes for people.</p>
+<p>My work in government focuses on improving services and experiences for Canadians through user-centered design, research, and stakeholder engagement. Humble Beginning Stories focuses on helping people feel seen and connected through storytelling. Barrhaven Community Soccer uses sport to foster belonging, wellness, and inclusion. Awards judging allows me to celebrate and recognize impact created by others.</p>
+<p>Balancing these responsibilities requires discipline, strong time management, and a clear sense of purpose. I am fortunate to be surrounded by supportive collaborators, volunteers, and community members who share the vision.</p>
+<p>What keeps me motivated is understanding that each role contributes to building stronger communities in different ways. Whether I am improving a public service, highlighting someone’s journey, or creating opportunities for connection on a soccer field, the objective remains the same: helping people access opportunities, build relationships, and thrive.</p>
+<p>For me, leadership is ultimately about service, and that principle guides everything I do.</p>
+<hr>
+<p><strong>For newcomers, Black professionals, or early‑stage entrepreneurs who are still trying to build networks and feel like they don’t “belong” yet, what is one practical step you’d encourage them to take—and one mindset shift that has helped you keep going on your own journey?</strong></p>
+<p>One practical step I would encourage newcomers, Black professionals, and early-stage entrepreneurs to take is to intentionally build relationships before they need them. Attend community events, volunteer, join professional associations, and engage with people genuinely. Opportunities often come through trusted relationships rather than formal applications alone.</p>
+<p>The mindset shift that helped me most was understanding that belonging is not something you wait to receive-it is something you help create. Early in my journey, I sometimes felt like an outsider. Over time, I realized that many people feel the same way, regardless of their background or level of success.</p>
+<figure><img alt="" height="576" loading="lazy" src="/images/2026/07/47.jpg" width="1024"><figcaption>Image Courtesy: Edward Anassah</figcaption></figure>
+<p>Instead of focusing on whether I belonged, I focused on contributing. I looked for ways to help others, create connections, and add value to the communities around me.</p>
+<p>That shift changed everything. When you lead with service, relationships naturally follow. Confidence grows through action, not certainty.</p>
+<p>You do not need permission to start building your network, sharing your story, or creating impact. Begin where you are, use what you have, and trust that meaningful opportunities will emerge through consistent effort and genuine connection.</p>
+<hr>
+<p><strong><em>Disclaimer: </em></strong><em>The views and opinions expressed in this interview are those of the guest and do not necessarily reflect the official policy or position of Black Business Magazine or its affiliates. The magazine is committed to supporting Black entrepreneurs and fostering conversations that promote inclusion and economic empowerment.</em></p>
+

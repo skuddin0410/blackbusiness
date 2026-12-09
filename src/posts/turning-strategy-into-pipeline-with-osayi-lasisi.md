@@ -1,0 +1,45 @@
+---
+title: "Turning Strategy into Pipeline with Osayi Lasisi"
+seoTitle: "Turning Strategy into Pipeline with Osayi Lasisi – Black Business Magazine"
+description: "In an exclusive interview with Black Business Magazine, Osayi Lasisi, Founder of Zenblank Inc., shares the journey of building a growth marketing…"
+date: "2026-06-15T09:26:24"
+modified: "2026-06-15T09:26:26"
+author: "Norman Musengimana"
+categories: ["Email Interview"]
+postTags: ["June 2026"]
+image: "/images/2026/06/Osayi-Lasisi.jpg"
+imageAlt: "Turning Strategy into Pipeline with Osayi Lasisi"
+permalink: "/turning-strategy-into-pipeline-with-osayi-lasisi/"
+layout: "post.njk"
+---
+<p><em>In an exclusive interview with Black Business Magazine, Osayi Lasisi, Founder of Zenblank Inc., shares the journey of building a growth marketing consultancy rooted in resilience, adaptability, and purposeful action. From navigating career transitions and entrepreneurship in a new country to helping businesses generate measurable revenue through strategic marketing, Osayi has built a reputation for turning complex challenges into opportunities for growth.</em><em></em></p>
+<p><strong>Interview By Norman Musengimana</strong></p>
+<p><em>Osayi Lasisi is the Founder of Zenblank Inc., a GTA-based growth marketing consultancy helping businesses from SMBs to enterprise organizations build pipeline, accelerate revenue, and grow with intention. With over 13 years of experience spanning B2B SaaS, cybersecurity, fintech, and emerging technology, Osayi brings a rare combination of strategic depth and hands-on execution to every client engagement.</em></p>
+<p><em>A forward-thinking marketer, Osayi actively integrates AI into her practice, using it to accelerate campaign strategy, enhance audience targeting, optimize content development, and drive smarter, faster decisions for clients. Her ability to blend data-driven insight with creative execution has helped clients generate multi-million dollar pipelines, including over $2 million in incremental pipeline from a single virtual event program.</em></p>
+<hr>
+<p><strong>You moved from practicing law in the U.S. to leading growth marketing strategy in B2B SaaS, cybersecurity, and fintech. What ultimately led you to found Zenblank, and how did those earlier career chapters shape the way you now build and run your consultancy?</strong></p>
+<p>Moving to Canada was a reset I hadn’t planned for. Despite my background in law and years leading growth strategy across B2B SaaS, cybersecurity, and fintech, I found myself underemployed and then let go at one of the hardest moments in our family’s life. We were still settling in, and we were on the verge of losing our government childcare subsidy. I decided the best way to buy myself time and agency was to start my own business.</p>
+<p>I won’t pretend I was certain it would work. I didn’t know if my network would carry over or if I’d land a single client. But somehow it did work, and Zenblank grew from there.</p>
+<p>Those earlier career chapters, law and then growth marketing, gave me something more durable than a playbook. They taught me I could figure things out, and that momentum matters more than certainty. That’s still how I lead the consultancy today.</p>
+<hr>
+<p><strong>Zenblank is known for turning virtual events into real pipeline, including generating over $2 million in incremental pipeline from a single webinar program. For business leaders who still see webinars as “just awareness,” how do you design events so they actually drive revenue?</strong></p>
+<p>Most companies stop too early. They host the webinar, send one follow-up email, and then wonder why nothing converted. The event itself is not the finish line. It is the starting point for a conversation that, if handled well, turns interest into pipeline.</p>
+<p>But even before that, the bigger mistake is choosing the wrong topic. If your webinar is not addressing something your ideal clients are actively thinking about, losing sleep over, or trying to solve right now, you will attract the wrong room. And no amount of follow-up fixes a misaligned audience.</p>
+<p>The way we design events at Zenblank starts with the outcome we want and works backward. Who specifically needs to be in that room, what do they need to walk away believing, and what is the natural next step we are inviting them to take? The webinar is one moment in a longer journey, and every element, from the topic to the speakers to the post-event sequence, has to be built with that journey in mind.</p>
+<hr>
+<p><strong>You work with both SMBs and large enterprises on growth marketing, demand generation, and ABM. In simple terms, what are the core ingredients of a growth strategy that truly scales—and what tends to break first when businesses try to grow without a clear plan?</strong></p>
+<p>The core ingredient that most people overlook is an experimentation mindset. Not in a casual way, but as a genuine operating principle. That means asking questions constantly, never assuming you already know the answer, testing quickly, and critically, not taking results personally. A failed test is not a failure. It is information. Then you test again.</p>
+<p>What breaks first when there is no clear plan is momentum. People start to feel like nothing is working, energy drops, and the strategy gets abandoned right before it might have turned a corner. The plan was never the problem. The staying power was.</p>
+<p>The mistake looks different depending on the size of the business though. Enterprises tend to think the solution is simply spending more money, throwing budget at a problem that actually requires sharper thinking. SMBs make the opposite mistake. They look at what enterprises are doing and try to copy it, without realizing that what works at scale often fails at their stage. The businesses that grow well are the ones that resist both traps and focus on finding what actually works for them specifically.</p>
+<hr>
+<p><strong>As a Black woman founder building a Canadian-based growth consultancy that integrates AI into everyday marketing execution, what opportunities and challenges have you experienced, and what does it mean to you to create space in an industry where representation still lags behind?</strong></p>
+<p>I am often underestimated. I will diplomatically say it is because I look young, but we both know there is more to it than that. I have been told I could not get the job done, and then been asked to train and support the very person who was brought in to replace me. That experience taught me something important though. Being underestimated is not a ceiling. It is just noise you learn to tune out.</p>
+<p>The bigger thing I think about is representation, and what it actually means in practice. For me it starts with honesty. When I can tell someone that the challenges they are feeling are not imagined, that they are real, and that they can still build something meaningful anyway, that matters more than any polished success story I could tell.</p>
+<p>I show up as my imperfect self because I know I am on a journey. Growth marketing, AI integration, building a consultancy, all of it is creative work at its core. And creativity does not require a perfect résumé or a certain kind of founder profile. It just requires the willingness to keep going. That is what I want other people to see when they see me.</p>
+<hr>
+<p><strong>For aspiring Black entrepreneurs and marketers who want to build service businesses of their own, what is one lesson you wish you had known at the start—and one practical step they can take this year to set themselves up for sustainable, intentional growth?</strong></p>
+<p>The lesson I wish someone had told me at the start is simple. You do not have to have it all figured out. In fact, you will not figure it out until you actually start. Some answers only present themselves when you are in the room, not in theory, not in a course, not in a planning document. The clarity comes from doing.</p>
+<p>The practical step I recommend for this year is one I believe in deeply. Create a project. Do not wait for a client to hand you the opportunity. Pick the kind of work you want to be known for, pretend you have a client asking you to do exactly that, and then build it. Document it. Talk about it publicly and enthusiastically, as if it is the most exciting thing you are working on, because it should be. That project becomes your portfolio, your proof of concept, and your conversation starter all at once. It shows potential clients not just what you can do, but how you think and how you manage work from start to finish. That is what gets you in the room. And once you are in the room, the rest starts to reveal itself.</p>
+<hr>
+<p><strong><em>Disclaimer: </em></strong><em>The views and opinions expressed in this interview are those of the guest and do not necessarily reflect the official policy or position of Black Business Magazine or its affiliates. The magazine is committed to supporting Black entrepreneurs and fostering conversations that promote inclusion and economic empowerment.</em></p>
+

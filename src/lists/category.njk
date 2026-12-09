@@ -1,0 +1,7 @@
+---
+pagination: { data: collections.catPages, size: 1, alias: g }
+permalink: "{{ g.base }}{% if g.n > 1 %}page/{{ g.n }}/{% endif %}"
+layout: list.njk
+kicker: Category
+eleventyComputed: { title: "{{ g.name }}", description: "{{ g.description or ('Articles about ' ~ g.name ~ ' from Black Business Magazine') }}" }
+---

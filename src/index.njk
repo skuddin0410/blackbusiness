@@ -1,0 +1,29 @@
+---
+title: Black Business Magazine
+seoTitle: "Black Business Magazine – Stories and resources for Black entrepreneurs in Canada"
+permalink: /
+layout: base.njk
+---
+{%- set posts = collections.posts %}{% set f = posts | first %}
+<section class="wrap mainrow" style="padding-top:28px">
+ <article class="feature"><a href="{{ f.url }}"><span class="thumb">{% if f.data.image %}<img src="{{ f.data.image }}" alt="{{ f.data.imageAlt }}">{% endif %}</span></a>
+  <div class="kicker" style="margin-top:16px">{{ f.data.categories | first }}</div>
+  <h1 class="serif"><a href="{{ f.url }}">{{ f.data.title }}</a></h1>
+  <div class="meta">By {{ f.data.author }} · {{ f.date | nice }}</div>
+  <p>{{ f.data.description }}</p></article>
+ <aside><h2 class="bar" style="font-size:15px;letter-spacing:.08em;margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--accent)">NEWS JUST IN</h2>
+  {% for p in posts | skip(1) | limit(6) %}<div class="newsitem"><a href="{{ p.url }}">{{ p.data.title }}</a><div class="meta" style="margin-top:4px">{{ p.data.author }} · {{ p.date | nice }}</div></div>{% endfor %}
+  <p style="margin-top:14px"><a class="btn" href="/latest/">All articles</a></p></aside>
+</section>
+<section class="wrap sec"><div class="cta"><div><div class="serif" style="font-size:26px;font-weight:700">A Platform to Tell Your Story</div><div style="font-size:14px;color:#ddd;margin-top:6px">Share your journey with Canada's Black business community.</div></div><a class="btn" href="/contact-us/">Submit your story</a></div></section>
+{%- set rows = [["Business Woman of the Month","business-woman-of-the-month"],["Black Entrepreneurs","black-entrepreneurs"],["Email Interview","email-interview"],["Business Growth","business-growth"],["Tech","tech"]] %}
+{% for r in rows %}{% set items = posts | incat(r[0]) | limit(4) %}{% if items.length %}
+<section class="wrap sec"><h2 class="bar">{{ r[0] }} <a href="/category/{{ r[1] }}/">See all →</a></h2><div class="g4">{% for p in items %}{% include "card.njk" %}{% endfor %}</div></section>
+{% endif %}{% endfor %}
+{%- set pod = posts | incat("Podcast") | first %}
+<section class="wrap sec g3">
+ <div class="box"><h2>PODCAST</h2>{% if pod %}<a href="{{ pod.url }}"><span class="thumb" style="aspect-ratio:16/9">{% if pod.data.image %}<img src="{{ pod.data.image }}" alt="{{ pod.data.imageAlt }}" loading="lazy">{% endif %}</span><div style="font-weight:600;margin-top:10px">{{ pod.data.title }}</div></a>{% endif %}<p><a class="btn" href="/podcast/">All episodes</a></p></div>
+ <div class="box"><h2>EVENTS</h2><p class="placeholder">Events coming soon. Add your next event on the Events page.</p><p><a class="btn" href="/events/">See events</a></p></div>
+ <div class="box"><h2>THE DIGITAL MAGAZINE</h2><p>Read the latest issue of Black Business Magazine online.</p><img src="/assets/logo.png" alt="" style="background:#111;padding:16px;width:100%"><p><a class="btn" href="{{ site.magazine }}" rel="noopener" target="_blank">Read the latest issue</a></p></div>
+</section>
+<section class="wrap sec"><div class="cta" style="background:#1d1d1d"><div><div class="serif" style="font-size:24px;font-weight:700">Reach Canada's Black business community</div><div style="font-size:14px;color:#ddd;margin-top:6px">Full-page ads, web banners, eBlasts, sponsored articles and sponsored podcasts.</div></div><a class="btn" href="/advertise-with-us/">Advertise with us</a></div></section>

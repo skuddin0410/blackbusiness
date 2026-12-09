@@ -1,0 +1,8 @@
+---
+title: Events
+description: "Upcoming events from Black Business Magazine and CanadianSME Media Group."
+permalink: /events/
+layout: page.njk
+---
+<p class="placeholder">No events are listed yet. To add one, open the editor, choose <strong>Events</strong>, and click <strong>New Event</strong>.</p>
+{% for e in collections.events %}<div class="pkg" style="margin:14px 0"><h3>{{ e.data.title }}</h3><div class="meta">{{ e.data.eventDate | nice }} · {{ e.data.city }}</div>{{ e.content | safe }}{% if e.data.link %}<p><a class="btn" href="{{ e.data.link }}">Register</a></p>{% endif %}</div>{% endfor %}

@@ -1,0 +1,7 @@
+---
+pagination: { data: collections.tagPages, size: 1, alias: g }
+permalink: "{{ g.base }}{% if g.n > 1 %}page/{{ g.n }}/{% endif %}"
+layout: list.njk
+kicker: Tag
+eleventyComputed: { title: "{{ g.name }}", description: "Articles tagged {{ g.name }}" }
+---

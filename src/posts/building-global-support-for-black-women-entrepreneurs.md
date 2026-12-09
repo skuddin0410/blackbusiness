@@ -1,0 +1,48 @@
+---
+title: "Building Global Support for Black Women Entrepreneurs"
+seoTitle: "Building Global Support for Black Women Entrepreneurs – Black Business Magazine"
+description: "In an exclusive interview with Black Business Magazine, Allison McKenzie Williams, Founder of The Black Women Collective, shares how a personal experience…"
+date: "2026-03-19T07:39:00"
+modified: "2026-03-19T07:39:00"
+author: "Sk Uddin"
+categories: ["Email Interview"]
+postTags: []
+image: "/images/2026/03/Allison-McKenzie-Williams.jpg"
+imageAlt: "Building Global Support for Black Women Entrepreneurs"
+permalink: "/building-global-support-for-black-women-entrepreneurs/"
+layout: "post.njk"
+---
+<p>In an exclusive interview with <em>Black Business Magazine</em>, <strong>Allison McKenzie Williams</strong>, Founder of The Black Women Collective, shares how a personal experience of isolation sparked a global movement. Drawing on decades of experience in social work and community development, Allison has built more than a networking group. She has created an ecosystem where Black women entrepreneurs gain mentorship, accountability, and the confidence to move from survival mode to sustainable growth. </p>
+<p><em>Allison Williams is the Founder of The Black Women Collective, a global community supporting Black women entrepreneurs through mentorship, connection, and access to resources. A social worker with over 30 years of experience, Allison’s career is grounded in mental health, community development, and evidence-based practice. Her entrepreneurial work has been recognized with awards in Ontario and Alberta for innovation and impact. Known for her curiosity and passion for learning, she builds solutions that address gaps in support and opportunity. Allison has spoken for organizations including Scotiabank and grassroots groups, creating spaces where Black women can lead, grow, and thrive sustainably.</em></p>
+<figure><img alt="" height="1024" loading="lazy" src="/images/2026/03/SCOTIABANKXPWIOCT23200001.jpg" width="682"><figcaption>Image Courtesy: Allison McKenzie Williams</figcaption></figure>
+<p><strong><em>What moment or experience pushed you to create The Black Women Collective, and what gap were you determined to fill for Black women entrepreneurs?</em></strong></p>
+<p>The moment was rooted in isolation. When I started my business and began networking events, I found myself surrounded by people yet feeling deeply alone. I didn’t feel a sense of belonging, and over time, that lack of connection triggered imposter syndrome. Not because I wasn’t capable, but because I wasn’t in spaces where I felt understood or supported.</p>
+<p>What I was craving was community, the kind that exists naturally in workplaces or organizations, where you have side conversations, informal mentorship, coaching and people who’ve been in the work longer offering guidance. I realized that many Black women entrepreneurs were missing that ecosystem entirely. We were building businesses in isolation, without the relational support that makes growth sustainable.</p>
+<p>The Black Women Collective began as a simple networking group on Meetup, a place to connect without pressure, performative selling, or competition. It grew quickly because the need was real. As I listened to the women joining, it became clear this had to be more than networking. It had to be an ecosystem.</p>
+<p>I shifted my focus to building a community that supports Black women entrepreneurs with connection, mentorship, and access grounded in research and lived experience, so no one has to build alone.</p>
+<hr>
+<p><strong><em>The Collective now serves over 1,000 women globally through mentorship, coaching, and accountability. In simple terms, what changes do you see most often in women who move from “survival” to “sustainability” inside your ecosystem?</em></strong></p>
+<p>The most consistent change is connection &amp; confidence.  When women move from isolation into community, they gain access to others who are willing to share resources, insight, and lived experience openly. That access shifts how they see themselves and their businesses.</p>
+<p>What’s especially powerful is the organic, intergenerational mentorship that happens. Women who’ve been in business longer naturally guide those earlier in their journey. They model what’s possible, but they also challenge excuses and avoidance with care and honesty. That balance builds confidence rooted in accountability, not affirmation alone.</p>
+<p>You see the shift in language and behaviour. “I hope this works” becomes “This is my strategy.” Women stop being busy and start being intentional. They show up consistently to accountability sessions, participate in networking with purpose, and ask clearly for what they need.</p>
+<p>Just as important, they stop struggling in silence. They share when things are hard and celebrate wins in the community. They have reported that sustainability grows because they are no longer building alone.</p>
+<figure><img alt="" height="1024" loading="lazy" src="/images/2026/03/SCOTIABANKXPWIOCT23199803.jpg" width="682"><figcaption>Image Courtesy: Allison McKenzie Williams</figcaption></figure>
+<p><strong><em>With your background in social work and community development, how do you design spaces where Black women feel less isolated and more supported as leaders and business owners?</em></strong></p>
+<p>We design for psychological safety first. Women need to know their lived experiences don’t require explanation. They don’t have to code-switch, minimize ambition, or justify why they lead the way they do.</p>
+<p>Our spaces are intentionally accessible and grounded in reality. We recognize the intersectional lives Black women lead as entrepreneurs, caregivers, mothers, partners, daughters, and community anchors. Many are navigating multiple generations while building businesses. Because of that, we design gatherings beyond the traditional 9-to-5 and create flexibility that reflects real life.</p>
+<p>Peer connection is central. Instead of hierarchical spaces, women engage with one another, sharing resources, mentoring across experience levels, and recognizing that many challenges are systemic, not personal failures. Conversations are honest and practical, not performative.</p>
+<p>Women who join are ready to invest in themselves and their growth. They come open to learning, being challenged, and using the tools and relationships available. We provide the structure and support; they bring the commitment. That combination creates leaders who feel supported, capable, and grounded in community.</p>
+<hr>
+<p><strong><em>Many Black women founders are balancing businesses, family, and the emotional weight of systemic barriers. What one or two practices do you recommend for protecting their well‑being while they grow their ventures?</em></strong></p>
+<p>The first practice is intentional self-prioritization. Carving out time for yourself must be non-negotiable, daily, not occasionally. This isn’t about productivity or appearance; it’s about presence. Ideally, it happens at the start of the day, before the demands of business and caregiving take over. Whether you sit quietly, journal, listen to music, move your body, or simply breathe, the purpose is to reconnect with yourself.</p>
+<p>The second practice is energy awareness, which I often call a “Crown Check.” Ask regularly: <em>What fills my bucket?</em> Many Black women operate in survival mode, constantly giving. Sustainable leadership requires knowing what restores you and making space for it. Music, movement, creative hobbies, and rest are not extras; they are stabilizers for mental and emotional health.</p>
+<p>Both practices are about reclaiming agency over your time and energy. If you don’t intentionally create space to restore yourself, burnout will do it for you. Protecting your well-being isn’t a luxury; it’s essential to building a business that lasts.</p>
+<figure><img alt="" height="576" loading="lazy" src="/images/2026/03/8.jpg" width="1024"><figcaption>Image Courtesy: Canva</figcaption></figure>
+<p><strong><em>For a Black woman entrepreneur who is just finding her voice and searching for community, what is one piece of encouragement you’d like to leave her with about not doing this journey alone?</em></strong></p>
+<p>You don’t have to do this alone. We live in a culture that tells entrepreneurs to figure everything out in isolation, to gather information privately and then return “ready.” That approach doesn’t serve Black women.</p>
+<p>Community is not a weakness; it’s a strategy. Even at the idea stage, being in connection with people who understand what you’re building helps you clarify your thinking, test ideas, and grow faster. A great idea doesn’t automatically become a great business—community helps bridge that gap.</p>
+<p>Your voice develops in a relationship. When you’re surrounded by people who can reflect, challenge, and support you, your confidence becomes grounded and your decisions more intentional. Opportunities emerge through proximity, conversation, and trust.</p>
+<p>There is a seat for you at the table, but if you don’t see it yet, you are allowed to build one. When you do, others will join you. Start where you are. Find your people. Let community be the place where your voice strengthens, and your vision expands.</p>
+<hr>
+<p><strong><em>Disclaimer:</em></strong><em>The views and opinions expressed in this interview are those of the guest and do not necessarily reflect the official policy or position of Black Business Magazine or its affiliates. The magazine is committed to supporting Black entrepreneurs and fostering conversations that promote inclusion and economic empowerment.</em></p>
+

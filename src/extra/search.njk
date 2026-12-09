@@ -1,0 +1,12 @@
+---
+title: Search
+permalink: /search/
+layout: page.njk
+---
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<div id="search"></div>
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+const ui = new PagefindUI({ element: "#search", showSubResults: false, showImages: true });
+const q = new URLSearchParams(location.search).get("q"); if (q) ui.triggerSearch(q);
+</script>

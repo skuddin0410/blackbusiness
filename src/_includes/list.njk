@@ -1,0 +1,8 @@
+{% extends "base.njk" %}
+{% block content %}
+<div class="wrap">
+ <div class="pagehead"><div class="kicker">{{ kicker }}</div><h1 class="serif">{{ g.name or "All articles" }}</h1>{% if g.description %}<p class="meta">{{ g.description }}</p>{% endif %}</div>
+ {% if g.items.length %}<div class="g4">{% for p in g.items %}{% include "card.njk" %}{% endfor %}</div>{% else %}<p>No articles here yet.</p>{% endif %}
+ {% if g.total > 1 %}<nav class="pager" aria-label="Pages">{% if g.n > 1 %}<a href="{{ g.base }}{% if g.n > 2 %}page/{{ g.n - 1 }}/{% endif %}">← Newer</a>{% endif %}<span>Page {{ g.n }} of {{ g.total }}</span>{% if g.n < g.total %}<a href="{{ g.base }}page/{{ g.n + 1 }}/">Older →</a>{% endif %}</nav>{% endif %}
+</div>
+{% endblock %}

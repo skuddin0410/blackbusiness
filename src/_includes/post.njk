@@ -1,0 +1,21 @@
+{% extends "base.njk" %}
+{% block content %}
+<article class="wrap" data-pagefind-body>
+ <div class="article" style="padding-top:28px">
+  <div class="kicker">{% for c in categories %}<a href="/category/{{ c | catslug(categories_data) }}/">{{ c }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>
+  <h1 class="serif">{{ title }}</h1>
+  <div class="meta">By <a href="/author/{{ author | authslug(authors) }}/">{{ author }}</a> · <time datetime="{{ date | iso }}">{{ date | nice }}</time></div>
+  {% if image %}<figure class="hero"><img src="{{ image }}" alt="{{ imageAlt }}"></figure>{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+  {% if postTags and postTags.length %}<div class="chips" data-pagefind-ignore>{% for t in postTags %}<a href="/tag/{{ t | tagslug(tags_data) }}/">#{{ t }}</a>{% endfor %}</div>{% endif %}
+  <div class="share" data-pagefind-ignore><strong>Share:</strong>
+   <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url }}{{ page.url | urlencode }}" rel="noopener" target="_blank">LinkedIn</a>
+   <a href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ page.url | urlencode }}" rel="noopener" target="_blank">Facebook</a>
+   <a href="https://x.com/intent/post?url={{ site.url }}{{ page.url | urlencode }}" rel="noopener" target="_blank">X</a>
+   <a href="mailto:?subject={{ title | urlencode }}&body={{ site.url }}{{ page.url | urlencode }}">Email</a></div>
+ </div>
+</article>
+<section class="wrap sec" data-pagefind-ignore><h2 class="bar">More stories</h2><div class="g4">
+{%- set n = 0 %}{% for p in collections.posts %}{% if p.url != page.url and n < 4 %}{% set n = n + 1 %}{% include "card.njk" %}{% endif %}{% endfor %}
+</div></section>
+{% endblock %}
