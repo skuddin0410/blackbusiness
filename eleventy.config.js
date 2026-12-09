@@ -1,4 +1,7 @@
+import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 export default function (cfg) {
+  cfg.addPlugin(EleventyHtmlBasePlugin);
+  cfg.addGlobalData("preview", !!process.env.PREVIEW);
   cfg.addPassthroughCopy({ "src/images": "images", "src/assets": "assets", "src/admin/config.yml": "admin/config.yml", "src/_redirects": "_redirects" });
   cfg.amendLibrary("md", (md) => { md.disable("code"); md.set({ html: true, linkify: false, typographer: false }); });
   const fmt = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "America/Toronto" });
@@ -33,7 +36,7 @@ export default function (cfg) {
     const posts = api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date);
     return chunk(posts, 12).map((items, i, all) => ({ items, n: i + 1, total: all.length, base: "/" }));
   });
-  return { dir: { input: "src", output: "_site" }, markdownTemplateEngine: false, htmlTemplateEngine: "njk" };
+  return { pathPrefix: process.env.PATH_PREFIX || "/", dir: { input: "src", output: "_site" }, markdownTemplateEngine: false, htmlTemplateEngine: "njk" };
 }
 import fs from "node:fs";
 function require_fs() { return fs; }

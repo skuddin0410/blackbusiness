@@ -3,5 +3,5 @@ permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
 User-agent: *
-Disallow: /admin/
+{% if preview %}Disallow: /{% else %}Disallow: /admin/{% endif %}
 Sitemap: {{ site.url }}/sitemap.xml
