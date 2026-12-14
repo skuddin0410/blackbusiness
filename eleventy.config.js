@@ -7,6 +7,9 @@ export default function (cfg) {
   const fmt = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "America/Toronto" });
   cfg.addFilter("nice", (d) => fmt.format(new Date(d)));
   cfg.addFilter("iso", (d) => new Date(d).toISOString());
+  cfg.addFilter("readtime", (s) => Math.max(1, Math.round(String(s || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220)) + " min read");
+  cfg.addFilter("initial", (s) => String(s || "?").trim().charAt(0).toUpperCase());
+  cfg.addFilter("leadok", (desc, content) => { const t = (x) => String(x || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); const d = t(desc).slice(0, 50); return d.length > 20 && !t(content).includes(d.replace(/…$/, "")); });
   cfg.addFilter("limit", (a, n) => (a || []).slice(0, n));
   cfg.addFilter("skip", (a, n) => (a || []).slice(n));
   const slugify = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
