@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 import type { HeroSlide } from '@/lib/heroSlides'
 import { Arrow } from './cards'
@@ -9,28 +9,26 @@ const SECONDS = 8
 
 const Title = ({ text }: { text: string }) => <>{text.split('*').map((t, i) => (i % 2 ? <em key={i}>{t}</em> : t))}</>
 
-/** Full-width cover-story carousel. It moves by itself, stops while in use, and stays still for people who ask for less motion. */
+/** Full-width cover-story carousel. It moves by itself, waits while the text or a button is in use, and stays still for people who ask for less motion. */
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [now, setNow] = useState(0)
-  const [playing, setPlaying] = useState(false)
   const [busy, setBusy] = useState(false)
   const [seen, setSeen] = useState(false)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const go = (i: number) => setNow((i + slides.length) % slides.length)
 
-  useEffect(() => {
-    setSeen(true)
-    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  }, [])
-  const running = playing && !busy && slides.length > 1
+  useEffect(() => setSeen(true), [])
+  /** The slides wait only while someone is reading the text or using a button. */
+  const hold = {
+    onPointerEnter: (e: PointerEvent) => e.pointerType === 'mouse' && setBusy(true),
+    onPointerLeave: () => setBusy(false),
+  }
 
   return (
     <section
-      className={`cs${running ? ' run' : ''}`}
+      className={busy ? 'cs hold' : 'cs'}
       aria-roledescription="carousel"
       aria-label="Cover stories"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setBusy(true)}
-      onPointerLeave={() => setBusy(false)}
       onFocus={(e) => e.target.matches(':focus-visible') && setBusy(true)}
       onBlur={() => setBusy(false)}
       onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
@@ -55,7 +53,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               ) : null}
             </picture>
             <div className="wrap cs-in">
-              <div className="cs-text">
+              <div className="cs-text" {...hold}>
                 <p className="cs-k">
                   Cover story <i /> {s.month} 2026
                 </p>
@@ -81,20 +79,23 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         ))}
       </div>
       <div className="wrap cs-nav">
-        {slides.map((s, i) => (
-          <button key={s.name} type="button" className={i === now ? 'cs-tab on' : 'cs-tab'} aria-current={i === now} onClick={() => go(i)}>
-            <span className="cs-line">
+        <div className="cs-pill" role="group" aria-label="Change the cover story" {...hold}>
+          <button type="button" className="cs-arrow" aria-label="Previous cover story" onClick={() => go(now - 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          {slides.map((s, i) => (
+            <span key={s.name} className={i === now ? 'cs-dot on' : 'cs-dot'} aria-hidden="true">
               <span style={{ animationDuration: `${SECONDS}s` }} onAnimationEnd={() => i === now && go(now + 1)} />
             </span>
-            <small>Issue No. {s.issueNo}</small>
-            <b>{s.name}</b>
+          ))}
+          <button type="button" className="cs-arrow" aria-label="Next cover story" onClick={() => go(now + 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
           </button>
-        ))}
-        <button type="button" className="cs-play" aria-label={playing ? 'Pause the slides' : 'Play the slides'} onClick={() => setPlaying(!playing)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={playing ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M8 5v14l11-7z'} />
-          </svg>
-        </button>
+        </div>
       </div>
     </section>
   )

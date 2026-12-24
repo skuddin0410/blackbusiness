@@ -7,8 +7,12 @@ export const Arrow = () => (
 )
 
 /* eslint-disable @next/next/no-img-element */
-export const Pic = ({ img, alt, eager }: { img: Img | null; alt?: string; eager?: boolean }) =>
-  img ? <img src={img.src} alt={alt ?? img.alt} width={img.w} height={img.h} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" /> : null
+/** `whole`: a picture that is not (almost) 16:9 is shown complete in its box instead of being cut (extra.css). */
+export const Pic = ({ img, alt, eager }: { img: Img | null; alt?: string; eager?: boolean }) => {
+  if (!img) return null
+  const shape = img.w && img.h ? img.w / img.h : 16 / 9
+  return <img src={img.src} className={shape < 1.74 || shape > 1.82 ? 'whole' : undefined} alt={alt ?? img.alt} width={img.w} height={img.h} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
+}
 
 export const initial = (s: string) => (s || '?').trim().charAt(0).toUpperCase()
 
