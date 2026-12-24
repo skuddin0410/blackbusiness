@@ -8,7 +8,7 @@ Same stack as CanadianSME, SME Awards and She & Success.
 | `apps/cms` | CMS, Payload 3 (login required) | `cms.blackbusinessmagazine.ca` |
 | `packages/shared` | Data contracts between the two | |
 
-Database, users, form entries and pictures live in the site's own Supabase project (**Black Business**, ca-central-1, bucket `media`).
+Database, users, form entries and pictures live in the site's own Supabase project (**Black Business**, ref `mqzchlokddvnqbhdrolq`, ca-central-1, public bucket `media`).
 
 ## What editors can change in the CMS
 
@@ -25,8 +25,10 @@ The magazine cover and "Read the latest issue" links always follow the newest Bl
 
 ## Go live
 
-1. **Supabase**, project *Black Business*: Connect › Session pooler string → `DATABASE_URL`. Storage › new **public** bucket `media`; Storage › S3 Connection › new access key.
-2. **Load the content**: add the GitHub secrets `DATABASE_URL`, `SUPABASE_URL`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, then Actions › *Load content* › Run workflow.
+1. **Supabase**: done on 24 Dec 2026. Tables, all content and all 490 pictures are loaded.
+   Still needed from the dashboard: Connect › Session pooler string (with the database password) → `DATABASE_URL`, and Storage › S3 Connection › new access key → `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
+   `SUPABASE_URL=https://mqzchlokddvnqbhdrolq.supabase.co`, `S3_ENDPOINT=https://mqzchlokddvnqbhdrolq.storage.supabase.co/storage/v1/s3`.
+2. The *Load content* workflow (Actions) is only for filling a new, empty project. It is not needed for this one.
 3. **AWS Amplify**: two apps from this repo, monorepo roots `apps/cms` and `apps/web` (`amplify.yml`).
    - CMS: `DATABASE_URL`, `PAYLOAD_SECRET` (random, 32+), `NEXT_PUBLIC_SERVER_URL` (CMS address), `NEXT_PUBLIC_SITE_URL=https://blackbusinessmagazine.ca`, `WEBSITE_URL` (website address), `CORS_ORIGINS` (website address), `SUPABASE_URL`, `S3_BUCKET=media`, `S3_ENDPOINT`, `S3_REGION=ca-central-1`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `FORMS_SECRET` (random, 32+). Optional: `SMTP_USER`, `SMTP_PASS`, `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID`, `CRON_SECRET`, `ANTHROPIC_API_KEY`.
    - Website: `CMS_URL`, `SITE_URL` (website address), `FORMS_SECRET` (same as the CMS), `SUPABASE_URL`, `SITE_NOINDEX=true` until go-live. Optional: `GA_ID`, `META_PIXEL_ID`, `GOOGLE_SITE_VERIFICATION`.
