@@ -1,0 +1,24 @@
+# READ-ONLY export of the public content of the WordPress site, to the `wp-export` branch.
+# Runs only when the `wp-sync` branch is pushed.
+name: WordPress export
+on:
+  push:
+    branches: [wp-sync]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export
+        run: python3 .github/scripts/wp_export.py /tmp/out 2>&1 | tee /tmp/log.txt
+      - name: Publish
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp /tmp/log.txt /tmp/out/log.txt && cd /tmp/out
+          git init -q -b wp-export
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "WordPress export"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wp-export
