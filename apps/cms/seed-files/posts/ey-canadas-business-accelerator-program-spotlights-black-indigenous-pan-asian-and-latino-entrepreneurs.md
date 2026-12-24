@@ -14,9 +14,9 @@ layout: "post.njk"
 ---
 <p><strong><em>12 founders selected for the EY Entrepreneurs Access Network</em></strong></p>
 <p>Traditional territories of the Mississaugas of the Credit, the Anishnabeg, the Chippewa, the Haudenosaunee and the Wendat Peoples — EY Canada welcomes the Entrepreneurs Access Network 2026 cohort, bringing together 12 founders in a program focused on removing barriers to growth through greater access to mentorship and networks. Now in its fifth year, the initiative reflects a sustained effort to support underrepresented leaders building businesses across Canada.</p>
-<figure><figcaption>Canada’s EY Entrepreneurs Access Network 2026 cohort (CNW Group/EY (Ernst &amp; Young))</figcaption></figure>
+<figure><img alt="Canada's EY Entrepreneurs Access Network 2026 cohort (CNW Group/EY (Ernst &amp; Young))" src="/images/2026/02/EY-Ernst-Young-EY-Canada-s-business-accelerator-program-spot.jpg"/><figcaption>Canada’s EY Entrepreneurs Access Network 2026 cohort (CNW Group/EY (Ernst &amp; Young))</figcaption></figure>
 <p>“Entrepreneurs are navigating rising costs and rapid change, but the real challenge has long been access, and this program exists to help ensure opportunity is not what holds strong businesses back,” says <strong><a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4680660-1&amp;h=672059365&amp;u=https%3A%2F%2Fwww.ey.com%2Fen_ca%2Fpeople%2Fchristopher-gordon&amp;a=Christopher+Gordon">Christopher Gordon</a>, EY Entrepreneurs Access Network Program Co-Director</strong>.</p>
-<p>Spanning industries including consumer goods, health, education, technology, real estate and media, this year’s participants reflect the breadth of innovation emerging from entrepreneurs across the country.<br><br>The EY Entrepreneurs Access Network 2026 Canadian cohort:</p>
+<p>Spanning industries including consumer goods, health, education, technology, real estate and media, this year’s participants reflect the breadth of innovation emerging from entrepreneurs across the country.<br/><br/>The EY Entrepreneurs Access Network 2026 Canadian cohort:</p>
 <ul>
 <li>Antoinette Ellis, <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4680660-1&amp;h=2186328279&amp;u=https%3A%2F%2Fwww.aceandco.ca%2F&amp;a=ACE+%26+Company+Ltd."><strong>ACE &amp; Company Ltd</strong>.</a> | Stoney Creek, Ontario</li>
 </ul>
@@ -58,10 +58,10 @@ layout: "post.njk"
 <p>“When entrepreneurs are able to move past structural barriers and focus on scaling, the benefits extend well beyond individual companies and help strengthen communities and Canada’s economy,” says <strong><a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4680660-1&amp;h=134343735&amp;u=https%3A%2F%2Fwww.ey.com%2Fen_ca%2Fpeople%2Fdaniel-baer&amp;a=Daniel+Baer">Daniel Baer</a>, EY Entrepreneur Of The Year<sup>®</sup> Canada Program Director and EY Entrepreneurs Access Network Program Co-Director</strong>.</p>
 <p>As part of EY’s broader entrepreneurship ecosystem, the EY Entrepreneurs Access Network complements programs including <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4680660-1&amp;h=1771069896&amp;u=https%3A%2F%2Fwww.ey.com%2Fen_ca%2Fentrepreneur-of-the-year-canada&amp;a=Canada%27s+EY+Entrepreneur+Of+The+Year%C2%AE"><strong>Canada’s EY Entrepreneur Of The Year<sup>®</sup></strong></a> and <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4680660-1&amp;h=1148606257&amp;u=https%3A%2F%2Fwww.ey.com%2Fen_ca%2Fentrepreneurial-winning-women&amp;a=EY+Entrepreneurial+Winning+Women%E2%84%A2"><strong>EY Entrepreneurial Winning Women™</strong></a>.</p>
 <p>Learn more about the <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4680660-1&amp;h=18710382&amp;u=https%3A%2F%2Fwww.ey.com%2Fen_ca%2Fservices%2Fentrepreneurship%2Fentrepreneurs-access-network&amp;a=EY+Entrepreneurs+Access+Network"><strong>EY Entrepreneurs Access Network</strong></a>.</p>
-<hr>
+<hr/>
 <h5><strong>EY Entrepreneurs Access Network</strong></h5>
 <p>The EY Entrepreneurs Access Network in Canada is a program designed to support Black, Indigenous, Pan-Asian and Latino entrepreneurs. It aims to address the disparity gap by combining a curated, one-year educational curriculum for business owners of controlled private, for-profit organizations, with coaching and networking opportunities. Participants are paired with an EY Relationship Ambassador for dedicated coaching to help guide them through their growth journey.</p>
-<hr>
+<hr/>
 <h5><strong>About EY</strong></h5>
 <p>EY is building a better working world by creating new value for clients, people, society and the planet, while building trust in capital markets.</p>
 <p>Enabled by data, AI and advanced technology, EY teams help clients shape the future with confidence and develop answers for the most pressing issues of today and tomorrow.</p>
@@ -70,4 +70,3 @@ layout: "post.njk"
 <p>EY refers to the global organization, and may refer to one or more, of the member firms of Ernst &amp; Young Global Limited, each of which is a separate legal entity. Ernst &amp; Young Global Limited, a UK company limited by guarantee, does not provide services to clients. Information about how EY collects and uses personal data and a description of the rights individuals have under data protection legislation are available via ey.com/privacy. EY member firms do not practice law where prohibited by local laws. For more information about our organization, please visit ey.com/ca.</p>
 <p>This news release has been issued by Ernst &amp; Young LLP.</p>
 <p>Source : EY (Ernst &amp; Young)</p>
-
