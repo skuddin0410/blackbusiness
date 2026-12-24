@@ -3,7 +3,9 @@ import type { Metadata } from 'next'
 import { Arrow, newTab, Pic, RowItem } from '@/components/cards'
 import { LOGO, Sidebar } from '@/components/chrome'
 import { Picks, Ticker } from '@/components/client'
+import { HeroCarousel } from '@/components/HeroCarousel'
 import { getChrome, getHome } from '@/lib/cms'
+import { HERO_SLIDES } from '@/lib/heroSlides'
 import { meta } from '@/lib/seo'
 import type { HomeTopicBlock } from '@blackbusiness/shared'
 
@@ -60,37 +62,10 @@ export default async function Home() {
   const banner = c.ads.banner
   return (
     <>
-      <section className="hero">
-        <div className="wrap">
-        {hero.post ? (
-          <a className="pic" href={hero.post.href}>
-            <span className="ph">
-              <Pic img={hero.post.img} eager />
-            </span>
-            <span className="cap">
-              {hero.post.cat ? <span className="tag">{hero.post.cat}</span> : null}
-              <span className="t disp">{hero.post.title}</span>
-            </span>
-          </a>
-        ) : null}
-        <div className="txt">
-          <div className="kick">{hero.kicker.split('|').map((t, i) => (i ? <span key={i}>&nbsp;| &nbsp;{t.trim()} </span> : <span key={i}>{t.trim()} </span>))}</div>
-          <h1>
-            {hero.before} <span>{hero.highlight}</span> {hero.after}
-          </h1>
-          <div className="bar" />
-          <p>{hero.text}</p>
-          <div className="ctas">
-            <a className="btn white" href={issue.url} {...newTab(issue.url)}>
-              Read Latest Issue <Arrow />
-            </a>
-            <a className="btn line" href="/latest/">
-              Latest stories
-            </a>
-          </div>
-        </div>
-        </div>
-      </section>
+      <h1 className="sr">
+        {hero.before} {hero.highlight} {hero.after}
+      </h1>
+      <HeroCarousel slides={HERO_SLIDES} />
 
       <section className="ticker" aria-label="Latest news">
         <div className="wrap">
