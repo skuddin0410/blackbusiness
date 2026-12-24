@@ -61,15 +61,15 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
+        <div className="wrap">
         {hero.post ? (
           <a className="pic" href={hero.post.href}>
-            <Pic img={hero.post.img} eager />
+            <span className="ph">
+              <Pic img={hero.post.img} eager />
+            </span>
             <span className="cap">
-              <span className="tag">{hero.post.cat}</span>
-              <br />
-              <span style={{ display: 'block', marginTop: 10, fontSize: 20 }} className="disp">
-                {hero.post.title}
-              </span>
+              {hero.post.cat ? <span className="tag">{hero.post.cat}</span> : null}
+              <span className="t disp">{hero.post.title}</span>
             </span>
           </a>
         ) : null}
@@ -88,6 +88,7 @@ export default async function Home() {
               Latest stories
             </a>
           </div>
+        </div>
         </div>
       </section>
 
