@@ -1,8 +1,0 @@
-<aside class="side"><div class="sticky">
- <div class="adlabel">Advertisement</div>
- <a class="adbox" href="/advertise-with-us/">Your ad here<br>300 × 250<br><b>Advertise with us →</b></a>
- <div class="brief" style="margin-top:22px"><h3>Get the newsletter</h3><p>Stories, funding news and events for Black entrepreneurs.</p>
-  <form name="newsletter-side" method="POST" action="/thank-you/" data-netlify="true"><input type="hidden" name="form-name" value="newsletter-side"><label class="sr" for="se-{{ sid }}">Email</label><input id="se-{{ sid }}" type="email" name="email" required placeholder="you@company.com"><button class="btn" type="submit">Subscribe free</button></form></div>
- <div class="topics" style="margin-top:22px"><h3>Explore topics</h3>
-  {%- for t in [["Black Entrepreneurs","black-entrepreneurs"],["Email Interview","email-interview"],["Business Woman of the Month","business-woman-of-the-month"],["Latest News","latest-news"],["Black Businesses","black-businesses"],["Business Growth","business-growth"],["Tech","tech"],["Podcast","podcast"]] %}<a href="/category/{{ t[1] }}/">{{ t[0] }} <span>{{ (collections.posts | incat(t[0])).length }}</span></a>{% endfor %}</div>
-</div></aside>
