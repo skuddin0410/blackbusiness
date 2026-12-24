@@ -26,7 +26,7 @@ The magazine cover and "Read the latest issue" links always follow the newest Bl
 ## Go live
 
 1. **Supabase**: done on 24 Dec 2026. Tables, all content and all 490 pictures are loaded.
-   Still needed from the dashboard: Connect › Session pooler string (with the database password) → `DATABASE_URL`, and Storage › S3 Connection › new access key → `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
+   Still needed from the dashboard: Connect › Session pooler string (with the database password, ending in `?sslmode=no-verify`) → `DATABASE_URL`, and Storage › S3 Connection › new access key → `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
    `SUPABASE_URL=https://mqzchlokddvnqbhdrolq.supabase.co`, `S3_ENDPOINT=https://mqzchlokddvnqbhdrolq.storage.supabase.co/storage/v1/s3`.
 2. The *Load content* workflow (Actions) is only for filling a new, empty project. It is not needed for this one.
 3. **AWS Amplify**: two apps from this repo, monorepo roots `apps/cms` and `apps/web` (`amplify.yml`).
