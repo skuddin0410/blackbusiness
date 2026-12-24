@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@blackbusiness/shared": ["../../packages/shared/src/index.ts"]
+    }
+  }
+}

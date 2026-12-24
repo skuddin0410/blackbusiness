@@ -1,1 +1,40 @@
-{"name":"blackbusinessmagazine","private":true,"type":"module","scripts":{"build":"eleventy && pagefind --site _site","start":"eleventy --serve"},"dependencies":{"@11ty/eleventy":"^3.1.8","pagefind":"^1.3.0"}}
+{
+  "name": "blackbusiness",
+  "private": true,
+  "description": "Black Business Magazine: website (Next.js) and CMS (Payload), backed by its own Supabase project",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:cms": "pnpm --filter @blackbusiness/cms dev",
+    "dev:web": "pnpm --filter @blackbusiness/web dev",
+    "build": "turbo run build",
+    "build:cms": "pnpm --filter @blackbusiness/cms build",
+    "build:web": "pnpm --filter @blackbusiness/web build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "migrate": "pnpm --filter @blackbusiness/cms migrate",
+    "seed": "pnpm --filter @blackbusiness/cms seed",
+    "generate": "pnpm --filter @blackbusiness/cms generate:types && pnpm --filter @blackbusiness/cms generate:importmap"
+  },
+  "devDependencies": {
+    "turbo": "2.5.8",
+    "typescript": "5.7.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
+    ],
+    "overrides": {
+      "dompurify": "3.4.17",
+      "sharp": "0.35.5",
+      "postcss": "8.5.31",
+      "happy-dom": "^21.0.4"
+    }
+  }
+}

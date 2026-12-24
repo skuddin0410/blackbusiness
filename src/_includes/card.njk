@@ -1,3 +1,0 @@
-<a class="scard" href="{{ p.url }}" data-cats="|{{ p.data.categories | join('|') }}|"><span class="thumb">{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.imageAlt }}" loading="lazy">{% endif %}{% if p.data.categories and p.data.categories.length %}<span class="pill">{{ p.data.categories | first }}</span>{% endif %}</span>
-<span class="body"><h3 class="clamp3">{{ p.data.title }}</h3><p class="clamp3">{{ p.data.description }}</p>
-<span class="byline"><span class="av">{{ p.data.author | initial }}</span><span class="who"><b>{{ p.data.author }}</b><span class="meta">{{ p.date | nice }} · {{ p.rawInput | readtime }}</span></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span></a>

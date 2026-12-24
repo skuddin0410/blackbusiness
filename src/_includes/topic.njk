@@ -1,8 +1,0 @@
-{%- set tposts = collections.posts | incat(tname) | limit(5) %}{% set b = tposts | first %}
-{% if b %}<div class="topicwrap"><section class="wrap">
- <div class="sechead rule"><div><div class="eyebrow">Topic</div><h2>{{ tname }}</h2></div></div>
- <div class="topic" style="margin-top:26px">
-  <a class="big" href="{{ b.url }}"><span class="thumb">{% if b.data.image %}<img src="{{ b.data.image }}" alt="{{ b.data.imageAlt }}" loading="lazy">{% endif %}</span><h3>{{ b.data.title }}</h3><p class="clamp3">{{ b.data.description }}</p><span class="meta">{{ b.data.author }} · {{ b.date | nice }} · {{ b.rawInput | readtime }}</span></a>
-  <div>{% for p in tposts | skip(1) %}{% include "rowitem.njk" %}{% endfor %}<a class="btn dark" href="/category/{{ tslug }}/">All {{ tname }} stories <svg class="icon" style="fill:currentColor"><use href="#i-arrow"/></svg></a></div>
- </div>
-</section></div>{% endif %}
