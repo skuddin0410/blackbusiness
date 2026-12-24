@@ -117,25 +117,19 @@ export const Footer = ({ c }: { c: ChromeData }) => (
   </footer>
 )
 
-/** Advert, newsletter box and topic list beside articles and on the homepage. */
+/** Newsletter box and topic list (and an advert, only when one is set in the CMS) beside articles and on the homepage. */
 export const Sidebar = ({ c }: { c: ChromeData }) => (
   <aside className="side">
     <div className="sticky">
-      <div className="adlabel">Advertisement</div>
       {c.ads.sidebar.img ? (
-        <a className="adimg" href={c.ads.sidebar.href || '/advertise-with-us/'} rel="sponsored noopener" target="_blank">
-          <Pic img={c.ads.sidebar.img} alt={c.ads.sidebar.alt} />
-        </a>
-      ) : (
-        <a className="adbox" href="/advertise-with-us/">
-          Your ad here
-          <br />
-          300 × 250
-          <br />
-          <b>Advertise with us →</b>
-        </a>
-      )}
-      <div className="brief" style={{ marginTop: 22 }}>
+        <div style={{ marginBottom: 22 }}>
+          <div className="adlabel">Advertisement</div>
+          <a className="adimg" href={c.ads.sidebar.href || '/advertise-with-us/'} rel="sponsored noopener" target="_blank">
+            <Pic img={c.ads.sidebar.img} alt={c.ads.sidebar.alt} />
+          </a>
+        </div>
+      ) : null}
+      <div className="brief">
         <h3>{c.newsletter.title}</h3>
         <p>{c.newsletter.text}</p>
         <Form type="newsletter" thanks="Thanks! You're on the list.">

@@ -12,7 +12,7 @@ const ad = (name: string, label: string, size: string): Field => ({
   name,
   type: 'group',
   label,
-  admin: { description: `${size}. Without an image, the "Your ad here" box is shown.` },
+  admin: { description: `${size}. Without an image, nothing is shown on the website.` },
   fields: [{ name: 'image', type: 'upload', relationTo: 'media' }, urlField('href', 'Where the ad links to.'), { name: 'alt', type: 'text', label: 'Description of the ad' }],
 })
 

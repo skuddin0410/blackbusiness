@@ -1964,7 +1964,7 @@ export interface SiteSetting {
   newsletterTitle?: string | null;
   newsletterText?: string | null;
   /**
-   * 300 × 250, beside articles and on the homepage. Without an image, the "Your ad here" box is shown.
+   * 300 × 250, beside articles and on the homepage. Without an image, nothing is shown on the website.
    */
   adSidebar?: {
     image?: (number | null) | Media;
@@ -1975,7 +1975,7 @@ export interface SiteSetting {
     alt?: string | null;
   };
   /**
-   * 970 × 250. Without an image, the "Your ad here" box is shown.
+   * 970 × 250. Without an image, nothing is shown on the website.
    */
   adBanner?: {
     image?: (number | null) | Media;

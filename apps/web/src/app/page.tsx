@@ -181,20 +181,16 @@ export default async function Home() {
         <TopicBlock key={b.href} b={b} />
       ))}
 
-      <section className="wrap sec">
-        <div className="adlabel" style={{ textAlign: 'left' }}>
-          Advertisement
-        </div>
-        {banner.img ? (
+      {banner.img ? (
+        <section className="wrap sec">
+          <div className="adlabel" style={{ textAlign: 'left' }}>
+            Advertisement
+          </div>
           <a className="adimg" href={banner.href || '/advertise-with-us/'} rel="sponsored noopener" target="_blank">
             <Pic img={banner.img} alt={banner.alt} />
           </a>
-        ) : (
-          <a className="adbox" style={{ minHeight: 160 }} href="/advertise-with-us/">
-            Your banner here (970 × 250) <b>Advertise with us →</b>
-          </a>
-        )}
-      </section>
+        </section>
+      ) : null}
 
       <section className="mag">
         <div className="wrap in">
