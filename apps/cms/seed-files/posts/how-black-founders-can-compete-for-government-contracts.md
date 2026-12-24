@@ -5,7 +5,7 @@ description: "Federal contracts can give what any expanding business requires: c
 date: "2026-09-24T09:15:25"
 modified: "2026-09-24T09:15:25"
 author: "Sk Uddin"
-categories: ["Black Entrepreneurs"]
+categories: ["Black Entrepreneurs", "Procurement"]
 postTags: ["September 2026"]
 image: "/images/2026/09/20.jpg"
 imageAlt: "How Black Founders Can Compete for Government Contracts"

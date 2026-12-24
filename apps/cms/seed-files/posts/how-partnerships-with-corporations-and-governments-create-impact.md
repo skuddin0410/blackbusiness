@@ -5,7 +5,7 @@ description: "Partnerships with large businesses and governments are giving Blac
 date: "2026-03-19T07:37:53"
 modified: "2026-03-19T07:37:53"
 author: "Sk Uddin"
-categories: ["Black Entrepreneurs"]
+categories: ["Black Entrepreneurs", "Procurement"]
 postTags: []
 image: "/images/2026/03/29.jpg"
 imageAlt: "How Partnerships with Corporations and Governments Create Impact"

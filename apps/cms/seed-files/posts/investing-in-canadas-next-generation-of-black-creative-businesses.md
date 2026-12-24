@@ -5,7 +5,7 @@ description: "By SK Uddin Black Canadian creativity already captivates audiences
 date: "2026-12-05T14:57:47"
 modified: "2026-12-09T11:50:54"
 author: "Sk Uddin"
-categories: ["Next-Generation Leaders"]
+categories: ["Next-Generation Leaders", "Investors"]
 postTags: ["November 2026"]
 image: "/images/2026/12/Black-Business-Magazine-November-Feature-Images-2026-2.jpg"
 imageAlt: "Investing in Canada’s Next Generation of Black Creative Businesses"

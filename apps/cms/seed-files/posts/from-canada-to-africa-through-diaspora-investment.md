@@ -5,7 +5,7 @@ description: "Across Canada, a new generation of African professionals and entre
 date: "2026-07-24T08:31:54"
 modified: "2026-07-24T08:32:35"
 author: "Sk Uddin"
-categories: ["Investment"]
+categories: ["Investment", "Investors", "Trade"]
 postTags: ["July 2026"]
 image: "/images/2026/07/20.jpg"
 imageAlt: "From Canada to Africa Through Diaspora Investment"

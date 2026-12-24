@@ -5,7 +5,7 @@ description: "For a Black-led business, the question is much more than just whet
 date: "2026-09-24T09:15:14"
 modified: "2026-09-24T09:15:14"
 author: "Dwania McLarty-Peele"
-categories: ["Black Businesses"]
+categories: ["Black Businesses", "Funding"]
 postTags: ["September 2026"]
 image: "/images/2026/09/21.jpg"
 imageAlt: "Funding Black-Led Businesses Beyond Traditional Banking"

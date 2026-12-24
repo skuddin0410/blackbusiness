@@ -5,7 +5,7 @@ description: "Africa is becoming one of the most attractive and culturally relev
 date: "2026-07-24T08:34:46"
 modified: "2026-07-24T08:34:46"
 author: "Sk Uddin"
-categories: ["Export"]
+categories: ["Export", "Trade"]
 postTags: ["July 2026"]
 image: "/images/2026/07/32.jpg"
 imageAlt: "Canada’s Black Exporters Building Bridges Across Africa"

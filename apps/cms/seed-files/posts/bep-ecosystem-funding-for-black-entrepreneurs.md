@@ -5,7 +5,7 @@ description: "The Black Entrepreneurship Program (BEP) Ecosystem Fund is the dri
 date: "2026-05-27T09:04:06"
 modified: "2026-05-27T09:04:06"
 author: "Norman Musengimana"
-categories: ["Black Entrepreneurs"]
+categories: ["Black Entrepreneurs", "Funding"]
 postTags: ["May 2026"]
 image: "/images/2026/05/14.jpg"
 imageAlt: "BEP Ecosystem Funding for Black Entrepreneurs"

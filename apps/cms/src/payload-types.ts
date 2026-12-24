@@ -1878,6 +1878,9 @@ export interface AdvertisePage {
  */
 export interface Navigation {
   id: number;
+  /**
+   * An item with columns opens a panel under the menu. Without columns it is a plain link.
+   */
   items?:
     | {
         label: string;
@@ -1885,6 +1888,30 @@ export interface Navigation {
          * Site path like /about-us/ or a full https:// link.
          */
         href: string;
+        columns?:
+          | {
+              heading: string;
+              /**
+               * Each link gets an icon by itself, picked from its name.
+               */
+              links?:
+                | {
+                    label: string;
+                    /**
+                     * Site path like /about-us/ or a full https:// link.
+                     */
+                    href: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        feature?: ('article' | 'issue' | 'none') | null;
+        /**
+         * Leave empty to show the newest article from the categories in this drop-down.
+         */
+        featuredPost?: (number | null) | Post;
         id?: string | null;
       }[]
     | null;
@@ -2082,6 +2109,21 @@ export interface NavigationSelect<T extends boolean = true> {
     | {
         label?: T;
         href?: T;
+        columns?:
+          | T
+          | {
+              heading?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        feature?: T;
+        featuredPost?: T;
         id?: T;
       };
   footer?:

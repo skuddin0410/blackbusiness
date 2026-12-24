@@ -5,7 +5,7 @@ description: "In an exclusive interview with Black Business Magazine, Dan Oshodi
 date: "2026-05-27T09:07:35"
 modified: "2026-05-27T09:07:49"
 author: "Dwania McLarty-Peele"
-categories: ["Email Interview"]
+categories: ["Email Interview", "Investors"]
 postTags: ["May 2026"]
 image: "/images/2026/05/Dan-Oshodin.jpg"
 imageAlt: "From Brands to Impact Capital with Dan Oshodin"

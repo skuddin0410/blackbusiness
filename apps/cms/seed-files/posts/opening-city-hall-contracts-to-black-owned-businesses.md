@@ -5,7 +5,7 @@ description: "For many Black-owned firms in Canada, the most significant barrier
 date: "2026-10-22T09:19:29"
 modified: "2026-10-22T09:19:32"
 author: "Dwania McLarty-Peele"
-categories: ["Black Businesses"]
+categories: ["Black Businesses", "Procurement"]
 postTags: ["October 2026"]
 image: "/images/2026/10/45.jpg"
 imageAlt: "Opening City Hall Contracts to Black-Owned Businesses"

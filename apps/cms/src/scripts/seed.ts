@@ -328,8 +328,10 @@ const seedGlobal = async (slug: any, isEmpty: (d: any) => boolean, data: any) =>
   const have = await payload.findGlobal({ slug, depth: 0, overrideAccess: true })
   if (isEmpty(have)) await payload.updateGlobal({ slug, data, overrideAccess: true, context: CTX(), depth: 0 })
 }
+const links = (l: [string, string][]) => l.map(([label, href]) => ({ label, href }))
+const MENU = JSON.parse(readFileSync(new URL('../../seed-files/data/menu.json', import.meta.url), 'utf8')).map((m: any) => ({ ...m, columns: (m.columns || []).map((c: any) => ({ heading: c.heading, links: links(c.links) })) }))
 await seedGlobal('navigation', (d) => !d.items?.length, {
-  items: [['Black Entrepreneurs', '/category/black-entrepreneurs/'], ['Interviews', '/category/email-interview/'], ['Women', '/category/business-woman-of-the-month/'], ['Podcast', '/podcast/'], ['Resources', '/resources/'], ['About Us', '/about-us/']].map(([label, href]) => ({ label, href })),
+ items: MENU,
   footer: [
     { title: 'Magazine', links: [['About Us', '/about-us/'], ['Our Authors', '/our-authors/'], ['All articles', '/latest/'], ['Podcast', '/podcast/'], ['Events', '/events/']].map(([label, href]) => ({ label, href })) },
     { title: 'Work with us', links: [['Advertise With Us', '/advertise-with-us/'], ['Contact Us', '/contact-us/'], ['Subscribe', '/subscription/'], ['Resources', '/resources/']].map(([label, href]) => ({ label, href })) },

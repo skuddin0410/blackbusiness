@@ -5,7 +5,7 @@ description: "Supplier diversity programs help level the playing field for Black
 date: "2025-12-06T04:20:19"
 modified: "2026-02-02T07:06:21"
 author: "Maheen Bari"
-categories: ["Black Businesses"]
+categories: ["Black Businesses", "Procurement"]
 postTags: []
 image: "/images/2025/12/28.jpg"
 imageAlt: "How Black Businesses Can Access Corporate Procurement"

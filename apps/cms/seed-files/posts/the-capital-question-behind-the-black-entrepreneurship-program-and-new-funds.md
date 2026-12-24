@@ -5,7 +5,7 @@ description: "Access to growth finance is a key factor in the success of Black-o
 date: "2026-04-20T09:53:47"
 modified: "2026-04-20T09:53:47"
 author: "Norman Musengimana"
-categories: ["Black Entrepreneurs"]
+categories: ["Black Entrepreneurs", "Funding", "Investors"]
 postTags: []
 image: "/images/2026/04/36.jpg"
 imageAlt: "The Capital Question Behind the Black Entrepreneurship Program and New Funds"

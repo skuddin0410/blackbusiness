@@ -24,6 +24,7 @@ export const Header = ({ c }: { c: ChromeData }) => (
           <span className="tag-line">{c.tagline}</span>
         </div>
         <div className="soc">
+          <a href="/about-us/">About Us</a>
           <a href="/contact-us/">Contact</a>
           <a href="/latest/">Latest</a>
           {SOCIAL.filter(([k]) => c.social[k]).map(([k, label, icon]) => (

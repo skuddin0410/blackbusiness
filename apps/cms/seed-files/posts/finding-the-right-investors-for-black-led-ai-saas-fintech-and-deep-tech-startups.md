@@ -5,7 +5,7 @@ description: "Canada’s digital funding landscape has advanced considerably, wi
 date: "2026-08-19T11:08:29"
 modified: "2026-08-19T11:08:32"
 author: "Sk Uddin"
-categories: ["Tech"]
+categories: ["Tech", "Funding", "Investors"]
 postTags: ["August 2026"]
 image: "/images/2026/08/43.jpg"
 imageAlt: "Finding the Right Investors for Black-Led AI, SaaS, Fintech, and Deep Tech Startups"

@@ -5,7 +5,7 @@ description: "Black-owned Canadian SMEs are fueling innovation across the countr
 date: "2026-07-24T08:32:47"
 modified: "2026-07-24T08:32:47"
 author: "Sk Uddin"
-categories: ["Export"]
+categories: ["Export", "Trade"]
 postTags: ["July 2026"]
 image: "/images/2026/07/24.jpg"
 imageAlt: "A Practical Export Playbook for Black Canadian SMEs"

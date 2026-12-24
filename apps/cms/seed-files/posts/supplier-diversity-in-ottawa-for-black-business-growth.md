@@ -5,7 +5,7 @@ description: "Federal procurement in Ottawa is becoming a vehicle for creating a
 date: "2026-05-27T09:09:52"
 modified: "2026-05-27T09:09:57"
 author: "Norman Musengimana"
-categories: ["Business Growth"]
+categories: ["Business Growth", "Procurement"]
 postTags: ["May 2026"]
 image: "/images/2026/05/31.jpg"
 imageAlt: "Supplier Diversity in Ottawa for Black Business Growth"

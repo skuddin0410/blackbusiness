@@ -5,7 +5,7 @@ description: "Tracking funding throughout Canada’s Black business sector requi
 date: "2026-12-22T09:43:01"
 modified: "2026-12-22T09:43:03"
 author: "Sk Uddin"
-categories: ["Business Funding"]
+categories: ["Business Funding", "Funding"]
 postTags: ["december 2026"]
 image: "/images/2026/12/18.jpg"
 imageAlt: "The State of Black Business Funding in Canada in 2026"

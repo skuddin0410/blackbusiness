@@ -5,7 +5,7 @@ description: "Having the finest product is rarely enough for Black entrepreneurs
 date: "2026-05-27T09:08:19"
 modified: "2026-05-27T09:08:19"
 author: "Sk Uddin"
-categories: ["Black Entrepreneurs"]
+categories: ["Black Entrepreneurs", "Funding", "Procurement"]
 postTags: ["May 2026"]
 image: "/images/2026/05/25.jpg"
 imageAlt: "Funding Black Entrepreneurs for Stronger Supply Chain Participation"

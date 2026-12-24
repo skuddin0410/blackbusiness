@@ -13,6 +13,9 @@ export const str = (v: unknown): string => (typeof v === 'string' ? v : v == nul
 export const rows = <T = Doc>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
 export const texts = (v: unknown): string[] => rows<Doc>(v).map((r) => str(r?.text)).filter(Boolean)
 
+/** Category paths among menu links: "/category/funding/" -> "funding". */
+export const menuCategories = (hrefs: string[]): string[] => [...new Set(hrefs.map((h) => /^\/category\/([a-z0-9/-]+?)\/?$/.exec(h)?.[1]).filter((x): x is string => Boolean(x)))]
+
 /** Absolute URL of a media document (or a size of it). Local-storage URLs are relative to the CMS. */
 /**
  * Public URL of an image, preferring the optimized WebP sizes Payload made on upload.

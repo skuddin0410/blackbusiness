@@ -6,6 +6,10 @@ export type Seo = { title: string; description: string; canonical: string; noInd
 export type Img = { src: string; alt: string; w?: number; h?: number }
 export type Link = { label: string; href: string }
 
+/** One entry of the main menu. With columns it opens a full-width panel; `feature` is the picture card on its right. */
+export type MenuFeature = { kind: 'pick' | 'newest' | 'issue'; href: string; title: string; text: string; img: Img | null }
+export type MenuItem = Link & { columns: { heading: string; links: Link[] }[]; feature: MenuFeature | null }
+
 /** An article as it appears in lists, grids and sidebars. */
 export type Card = {
   id: number | string
@@ -33,7 +37,7 @@ export type ChromeData = {
   group: string
   email: string
   logo: Img | null
-  menu: Link[]
+  menu: MenuItem[]
   footer: { title: string; links: Link[] }[]
   social: { facebook: string; instagram: string; linkedin: string; x: string }
   newsletter: { title: string; text: string }

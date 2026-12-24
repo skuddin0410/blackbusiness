@@ -1,0 +1,20 @@
+[
+  { "label": "Stories", "href": "/latest/", "feature": "article", "columns": [
+    { "heading": "People", "links": [["Interviews", "/category/email-interview/"], ["Black Entrepreneurs", "/category/black-entrepreneurs/"], ["Entrepreneurship", "/category/black-entrepreneurship/"]] },
+    { "heading": "News & business", "links": [["Latest News", "/category/latest-news/"], ["Black-Owned Businesses", "/category/black-businesses/"], ["All Stories", "/latest/"]] }
+  ] },
+  { "label": "Funding", "href": "/category/funding/", "feature": "article", "columns": [
+    { "heading": "Find money", "links": [["Funding & Grants", "/category/funding/"], ["Investors & Capital", "/category/investors/"], ["Personal & Business Finance", "/category/finance/"]] },
+    { "heading": "Contracts & support", "links": [["Winning Contracts", "/category/procurement/"], ["Programs & Organizations", "/resources/"]] }
+  ] },
+  { "label": "Grow", "href": "/category/business-growth/", "feature": "article", "columns": [
+    { "heading": "Run your business", "links": [["Business Growth", "/category/business-growth/"], ["Startups", "/category/startup/"], ["Export & Trade", "/category/trade/"]] },
+    { "heading": "Technology", "links": [["Technology", "/category/tech/"], ["Artificial Intelligence", "/category/artificial-intelligence/"], ["Innovation", "/category/innovation/"]] }
+  ] },
+  { "label": "Women", "href": "/category/business-woman-of-the-month/", "feature": "none" },
+  { "label": "Podcast", "href": "/podcast/", "feature": "none" },
+  { "label": "Magazine", "href": "https://read.canadiansme.ca/?mag=black-business", "feature": "issue", "columns": [
+    { "heading": "Read", "links": [["All Issues", "https://read.canadiansme.ca/?mag=black-business"], ["Subscribe Free", "/subscription/"]] },
+    { "heading": "About the magazine", "links": [["About Us", "/about-us/"], ["Our Authors", "/our-authors/"], ["Advertise With Us", "/advertise-with-us/"], ["Contact Us", "/contact-us/"]] }
+  ] }
+]

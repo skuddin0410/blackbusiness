@@ -9,12 +9,12 @@
 import { sql } from '@payloadcms/db-postgres'
 import type { Endpoint, Payload, PayloadRequest, Where } from 'payload'
 
-import type { Ad, AdvertiseData, AuthorInfo, Card, ChromeData, DirectoryData, EventItem, EventsData, HomeData, Issue, Link, ListData, ListKind, PageBlock, PageData, PostData, Resolved, SitemapEntry, Topic } from '@blackbusiness/shared'
+import type { Ad, AdvertiseData, AuthorInfo, Card, ChromeData, DirectoryData, EventItem, EventsData, HomeData, Issue, Link, ListData, ListKind, MenuItem, PageBlock, PageData, PostData, Resolved, SitemapEntry, Topic } from '@blackbusiness/shared'
 import { lexicalToHtml } from '@blackbusiness/shared'
 import { latestReaderIssue, readerEmbed, readerIssue, readerLibrary, readerLink, readerMonth, readerSlug } from '../utilities/reader'
 import { getServerURL, getSiteURL } from '../utilities/revalidate'
 import { sanitizeHtml } from '../utilities/sanitizeHtml'
-import { card, catsOf, fmtShort, img, leadFor, obj, rows, seoFor, str, type Doc } from './common'
+import { card, catsOf, fmtShort, img, leadFor, menuCategories, obj, rows, seoFor, str, type Doc } from './common'
 import { optimizeArticleImages } from './postImages'
 
 const PUBLIC = { overrideAccess: false as const, draft: false as const }
@@ -99,6 +99,31 @@ async function issueFor(pinned: string): Promise<Issue> {
   const i = slug ? await readerIssue(slug).catch(() => null) : await latestReaderIssue()
   if (i) return { url: readerLink(i.slug), embed: readerEmbed(readerLink(i.slug)), month: readerMonth(i), cover: str(i.cover_url), title: str(i.cover_story_title || i.title) }
   return { url: slug ? readerLink(slug) : readerLibrary(), embed: slug ? readerEmbed(readerLink(slug)) : '', month: '', cover: '', title: '' }
+}
+
+/** The main menu. A drop-down's card shows the picked article, else the newest one from the categories it links to. */
+async function menuOf(p: Payload, items: unknown, issue: Issue): Promise<MenuItem[]> {
+  return Promise.all(
+    rows<Doc>(items).map(async (m): Promise<MenuItem> => {
+      const columns = rows<Doc>(m.columns).map((c) => ({ heading: str(c.heading), links: linksOf(c.links) }))
+      const item: MenuItem = { label: str(m.label), href: str(m.href), columns, feature: null }
+      if (!columns.length || m.feature === 'none') return item
+      if (m.feature === 'issue') {
+        item.feature = { kind: 'issue', href: issue.url, title: issue.month ? `Read the ${issue.month} issue` : 'Read the latest issue', text: issue.title, img: issue.cover ? { src: issue.cover, alt: '' } : null }
+        return item
+      }
+      const paths = menuCategories([item.href, ...columns.flatMap((c) => c.links.map((l) => l.href))])
+      let post = (await picked(p, m.featuredPost ? [idOf(m.featuredPost)] : []))[0]
+      const kind = post ? 'pick' : 'newest'
+      if (!post && paths.length) {
+        const cats = await p.find({ collection: 'categories', where: { path: { in: paths } }, limit: 40, depth: 0, pagination: false, ...PUBLIC })
+        if (cats.docs.length) post = (await cards(p, inCats(cats.docs.map((c) => c.id)), 1))[0]
+      }
+      if (!post) post = (await cards(p, undefined, 1))[0]
+      if (post) item.feature = { kind, href: post.href, title: post.title, text: '', img: post.img }
+      return item
+    }),
+  )
 }
 
 const eventItem = (e: Doc, base: string): EventItem => ({
@@ -211,19 +236,20 @@ export const siteEndpoints: Endpoint[] = [
         .filter((c): c is Doc => Boolean(c?.slug))
         .map(async (c) => ({ name: str(c.title), href: catHref(c), count: await countIn(p, c.id) })),
     )
+    const issue = await issueFor(str(s.issueUrl))
     const data: ChromeData = {
       siteName: str(s.siteName) || 'Black Business Magazine',
       tagline: str(s.tagline),
       group: str(s.group),
       email: str(s.email),
       logo: img(s.logo, base, 'card'),
-      menu: linksOf(nav.items),
+      menu: await menuOf(p, nav.items, issue),
       footer: rows<Doc>(nav.footer).map((c) => ({ title: str(c.title), links: linksOf(c.links) })),
       social: { facebook: str(social.facebook), instagram: str(social.instagram), linkedin: str(social.linkedin), x: str(social.x) },
       newsletter: { title: str(s.newsletterTitle), text: str(s.newsletterText) },
       topics,
       ads: { sidebar: adOf(s.adSidebar, base), banner: adOf(s.adBanner, base) },
-      issue: await issueFor(str(s.issueUrl)),
+      issue,
     }
     return json(data)
   }),

@@ -5,7 +5,7 @@ description: "When it comes to funding and business support, black entrepreneurs
 date: "2025-12-06T04:57:58"
 modified: "2026-02-02T06:59:52"
 author: "Sk Uddin"
-categories: ["Black Entrepreneurs"]
+categories: ["Black Entrepreneurs", "Funding"]
 postTags: []
 image: "/images/2025/12/4.jpg"
 imageAlt: "Accessing Funding and Grants for Black Entrepreneurs in Canada"

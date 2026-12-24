@@ -5,7 +5,7 @@ description: "In an exclusive interview with Black Business Magazine, Lise Birik
 date: "2026-03-19T07:38:50"
 modified: "2026-03-19T07:38:50"
 author: "Sk Uddin"
-categories: ["Email Interview"]
+categories: ["Email Interview", "Investors"]
 postTags: []
 image: "/images/2026/03/Lise-Birikundavyi.jpg"
 imageAlt: "Investing in Black Innovation with Lise Birikundavyi"

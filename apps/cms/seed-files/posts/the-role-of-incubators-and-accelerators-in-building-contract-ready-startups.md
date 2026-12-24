@@ -5,7 +5,7 @@ description: "For many Black founders in Canada, the transition from scrappy com
 date: "2026-05-27T09:08:35"
 modified: "2026-05-27T09:08:35"
 author: "Dwania McLarty-Peele"
-categories: ["Startup"]
+categories: ["Startup", "Procurement"]
 postTags: ["May 2026"]
 image: "/images/2026/05/27.jpg"
 imageAlt: "The Role of Incubators and Accelerators in Building Contract-Ready Startups"

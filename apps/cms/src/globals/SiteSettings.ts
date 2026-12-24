@@ -66,7 +66,44 @@ export const Navigation: GlobalConfig = {
   admin: { group: GROUP.homepage, description: 'The main menu and the footer columns.' },
   access: { read: anyone, update: isStaff },
   fields: [
-    { name: 'items', type: 'array', label: 'Main menu', maxRows: 8, admin: row, fields: link },
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Main menu',
+      maxRows: 8,
+      admin: { ...row, description: 'An item with columns opens a panel under the menu. Without columns it is a plain link.' },
+      fields: [
+        ...link,
+        {
+          name: 'columns',
+          type: 'array',
+          label: 'Drop-down columns',
+          maxRows: 3,
+          fields: [
+            { name: 'heading', type: 'text', required: true },
+            { name: 'links', type: 'array', maxRows: 6, admin: { ...row, description: 'Each link gets an icon by itself, picked from its name.' }, fields: link },
+          ],
+        },
+        {
+          name: 'feature',
+          type: 'select',
+          label: 'Picture card in the drop-down',
+          defaultValue: 'article',
+          options: [
+            { label: 'An article', value: 'article' },
+            { label: 'The latest magazine issue', value: 'issue' },
+            { label: 'No card', value: 'none' },
+          ],
+        },
+        {
+          name: 'featuredPost',
+          type: 'relationship',
+          relationTo: 'posts',
+          label: 'Article to show',
+          admin: { description: 'Leave empty to show the newest article from the categories in this drop-down.', condition: (_, item) => item?.feature === 'article' },
+        },
+      ],
+    },
     {
       name: 'footer',
       type: 'array',

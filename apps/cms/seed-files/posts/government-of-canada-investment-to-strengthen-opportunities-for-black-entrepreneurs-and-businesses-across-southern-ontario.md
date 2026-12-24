@@ -5,7 +5,7 @@ description: "FedDev Ontario investment supports nine organizations to help Blac
 date: "2026-08-27T13:43:04"
 modified: "2026-08-28T03:22:30"
 author: "Sk Uddin"
-categories: ["Latest News"]
+categories: ["Latest News", "Funding"]
 postTags: ["August 2026"]
 image: "/images/2026/08/EY-Canadas-business-accelerator-program-spotlights-Black-Indigenous-Pan-Asian-and-Latino-entrepreneurs-1-1.jpg"
 imageAlt: "Government of Canada investment to strengthen opportunities for Black entrepreneurs and businesses across southern Ontario"

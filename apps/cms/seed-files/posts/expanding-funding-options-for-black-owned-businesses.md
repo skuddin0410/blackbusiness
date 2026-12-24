@@ -5,7 +5,7 @@ description: "While many Black entrepreneurs in Canada are aware of the Black En
 date: "2026-05-27T09:06:57"
 modified: "2026-05-27T09:06:58"
 author: "Sk Uddin"
-categories: ["Black Businesses"]
+categories: ["Black Businesses", "Funding"]
 postTags: ["May 2026"]
 image: "/images/2026/05/20.jpg"
 imageAlt: "Expanding Funding Options for Black-Owned Businesses"

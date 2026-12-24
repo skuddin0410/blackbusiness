@@ -5,7 +5,7 @@ description: "Federal procurement is one of Canada’s most powerful economic le
 date: "2026-09-24T09:16:49"
 modified: "2026-09-24T09:16:49"
 author: "Sk Uddin"
-categories: ["Black Businesses"]
+categories: ["Black Businesses", "Procurement"]
 postTags: ["September 2026"]
 image: "/images/2026/09/23.jpg"
 imageAlt: "Federal Procurement and the Future of Black-Owned Businesses"

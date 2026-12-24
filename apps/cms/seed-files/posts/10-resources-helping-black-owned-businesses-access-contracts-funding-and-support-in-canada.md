@@ -5,7 +5,7 @@ description: "Canadian Black firms do not have to rely on a single lender, grant
 date: "2026-09-24T07:08:42"
 modified: "2026-09-24T07:08:45"
 author: "Dwania McLarty-Peele"
-categories: ["Black Businesses"]
+categories: ["Black Businesses", "Funding", "Procurement"]
 postTags: ["September 2026"]
 image: "/images/2026/09/29.jpg"
 imageAlt: "10 Resources Helping Black-Owned Businesses Access Contracts, Funding and Support in Canada"
