@@ -1,12 +1,12 @@
 ---
 title: "Beyond Record Labels – The Power of Music Ownership"
 seoTitle: "Beyond Record Labels – The Power of Music Ownership – Black Business Magazine"
-description: "By Dwania McLarty-Peele A record deal can provide resources that Black Canadian performers may struggle to obtain on their own. However, money and support…"
+description: "By Dwania McLarty-Peele A record deal can provide resources that Black Canadian performers may struggle to obtain on their own. However, money and…"
 date: "2026-12-05T13:51:11"
-modified: "2026-12-05T13:58:46"
-author: "Sk Uddin"
-categories: ["Latest News"]
-postTags: ["december 2026"]
+modified: "2026-12-09T11:50:43"
+author: "Dwania McLarty-Peele"
+categories: ["Independent Artists"]
+postTags: ["November 2026"]
 image: "/images/2026/12/download-2.jpeg"
 imageAlt: "Beyond Record Labels – The Power of Music Ownership"
 permalink: "/beyond-record-labels-the-power-of-music-ownership/"
@@ -27,6 +27,5 @@ layout: "post.njk"
 <p><strong>The Best Deal Depends on More Than the Ownership Clause</strong></p>
 <p>The Minstrel example matters because it challenges the idea that label endorsement must imply label ownership. However, the Canadian Business study does not state whether its approach produces greater results than rival agreements. A comparison would look at spending, services, revenue shares, reporting, contract duration, and artist performance. Without that knowledge, any claims of profitability would be premature. Artists can still utilize the example to formulate better questions. What is the partner’s contribution? Which rights are needed for providing those services? Can permits be restricted without rendering the project commercially unworkable? Legal and financial assistance can help distinguish between a fair risk allocation and a transfer with unclear repercussions.</p>
 <p>For Black Canadian music enterprises, the opportunity extends beyond mastering. It means building companies that can finance releases, administer rights, develop audiences, and pay partners properly. Ownership matters when it is backed by feasible financing and effective execution, not just stated in the deal description.</p>
-<figure><img alt="" height="576" loading="lazy" src="/images/2026/11/bb-5.webp" width="1024"></figure>
+<figure><img alt="" src="/images/2026/11/bb-5.webp"/></figure>
 <p><strong><em>Disclaimer:</em></strong> <em>This article is for informational purposes only. Black Business Magazine does not endorse or guarantee any products, services, organizations, or individuals mentioned. Readers are encouraged to conduct their own research and due diligence before making any business, financial, or personal decisions.</em></p>
-

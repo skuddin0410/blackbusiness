@@ -264,5 +264,180 @@
   "description": "",
   "parent": 0,
   "count": 2
+ },
+ {
+  "name": "Founder Journey",
+  "slug": "founder-journey",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Black-Owned Media",
+  "slug": "black-owned-media",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Creative Leadership",
+  "slug": "creative-leadership",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Independent Artists",
+  "slug": "independent-artists",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Content Business",
+  "slug": "content-business",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "STEM Innovation",
+  "slug": "stem-innovation",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Fashion IP",
+  "slug": "fashion-ip",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Festival Economy",
+  "slug": "festival-economy",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Next-Generation Leaders",
+  "slug": "next-generation-leaders",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Wealth Building",
+  "slug": "wealth-building",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Mentorship",
+  "slug": "mentorship",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Athlete Ownership",
+  "slug": "athlete-ownership",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Athletic Success",
+  "slug": "athletic-success",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Film Rights",
+  "slug": "film-rights",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Marketing Strategy",
+  "slug": "marketing-strategy",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Founder Visibility",
+  "slug": "founder-visibility",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Strategic Management",
+  "slug": "strategic-management",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Business Transactions",
+  "slug": "business-transactions",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Women’s Entrepreneurship",
+  "slug": "womens-entrepreneurship",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Program Evaluation",
+  "slug": "program-evaluation",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Emerging Founders",
+  "slug": "emerging-founders",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Founder Recognition",
+  "slug": "founder-recognition",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Business Funding",
+  "slug": "business-funding",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Economic Scorecard",
+  "slug": "economic-scorecard",
+  "description": "",
+  "parent": "",
+  "count": ""
+ },
+ {
+  "name": "Business Outlook",
+  "slug": "business-outlook",
+  "description": "",
+  "parent": "",
+  "count": ""
  }
 ]

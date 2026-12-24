@@ -3,9 +3,9 @@ title: "Beyond the Grocery Cart: How El Gibbor Djiki Is Reinventing Food Commerc
 seoTitle: "Beyond the Grocery Cart: How El Gibbor Djiki Is Reinventing Food Commerce in Canada – Black Business Magazine"
 description: "By Dwania McLarty-Peele From an everyday grocery-shopping experience to an award-winning food-tech venture, Twish Cart’s founder is transforming how…"
 date: "2026-12-05T13:32:47"
-modified: "2026-12-05T13:32:49"
-author: "Sk Uddin"
-categories: ["Latest News"]
+modified: "2026-12-09T11:50:38"
+author: "Dwania McLarty-Peele"
+categories: ["Business Woman of the Month"]
 postTags: ["November 2026"]
 image: "/images/2026/11/El-Gibbor-Djiki.webp"
 imageAlt: "Beyond the Grocery Cart: How El Gibbor Djiki Is Reinventing Food Commerce in Canada"
@@ -35,7 +35,8 @@ layout: "post.njk"
 <p><strong>Building Momentum Through Canadian Innovation Support</strong></p>
 <p>Twish Cart joined McMaster University’s spring Business Incubator cohort at The Forge in May 2026. The program accepted six firms and offered twelve months of expert leadership and mentorship. Participation gives Djiki access to information, resources, and contacts meant to help transform a developing platform into a more powerful enterprise. In June 2026, Djiki reached another milestone. Twish Cart’s AI-Powered Grocery Demand Pooling and Supplier Allocation Pilot received $100,000 from the Canadian Food Innovation Network via the Ontario Food Technology Pilot program. The effort, carried out by CFIN with financing from FedDev Ontario, supports the development and demonstration of innovations that address food supply chain issues.</p>
 <p>Twish Cart’s project aggregates home grocery demand into purchasing pools that satisfy distributors’ and suppliers’ volume criteria, according to CFIN. The goal of testing in retail and community pickup locations is to confirm gains in cost-effectiveness, decreased food waste, and increased uptake. Thus, the investment facilitates the development of proof, a crucial stage between a compelling idea and a commercially viable solution. In CFIN’s announcement, Djiki described the project’s goal as “Twish Cart is establishing a smart, everyday food access system for Canadian families.” She connected the support to leveraging machine learning and artificial intelligence to pool demand more effectively and strengthen ties between local food systems, suppliers, and consumers.</p>
-<figure><img alt="" height="576" loading="lazy" src="/images/2026/11/bb-2.webp" width="1024"></figure>
+<figure><img alt="" src="/images/2026/11/bb-2.webp"/></figure>
+<p><em>Image Courtesy: El Gibbor Djiki</em></p>
 <p><strong>Twish Cart: Turning Individual Purchases Into Collective Buying Power</strong></p>
 <p>Twish Cart operates through a demand aggregation model that connects consumers, food retailers, producers, distributors, and community organizations.</p>
 <p>Instead of relying exclusively on individual grocery transactions, the platform enables customers to participate in collective purchasing pools. Suppliers can offer products based on volume requirements, while Twish Cart coordinates participating orders into consolidated purchasing demand.</p>
@@ -59,4 +60,3 @@ layout: "post.njk"
 <p>For El Gibbor, success will mean creating a business that grows because it delivers lasting value to the communities and businesses it serves.</p>
 <p>What began with a simple question in a grocery aisle has become a much larger entrepreneurial ambition: building a future where purchasing power is shared, food businesses operate more efficiently, and communities benefit from the value they create together.</p>
 <p><strong><em>Disclaimer:</em></strong> <em>This article is for informational purposes only. Black Business Magazine does not endorse or guarantee any products, services, organizations, or individuals mentioned. Readers are encouraged to conduct their own research and due diligence before making any business, financial, or personal decisions.</em></p>
-

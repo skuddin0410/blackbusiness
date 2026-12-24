@@ -3,10 +3,10 @@ title: "Why Ownership Matters for Black Canadian Filmmakers and Creators"
 seoTitle: "Why Ownership Matters for Black Canadian Filmmakers and Creators – Black Business Magazine"
 description: "By SK Uddin For Black Canadian filmmakers, getting a story on screen is only one part of the business. The fundamental question is what remains after…"
 date: "2026-12-05T15:27:42"
-modified: "2026-12-05T15:27:44"
+modified: "2026-12-09T11:51:03"
 author: "Sk Uddin"
-categories: ["Latest News"]
-postTags: ["december 2026"]
+categories: ["Film Rights"]
+postTags: ["November 2026"]
 image: "/images/2026/12/Black-Business-Magazine-November-Feature-Images-2026-5.jpg"
 imageAlt: "Why Ownership Matters for Black Canadian Filmmakers and Creators"
 permalink: "/why-ownership-matters-for-black-canadian-filmmakers-and-creators/"
@@ -26,4 +26,3 @@ layout: "post.njk"
 <p><strong>Building Companies, Not Just Completing Projects</strong></p>
 <p>Revenue beyond the production price depends on what a corporation retains and whether audiences and buyers demand further uses. Exhibition licenses, instructional distribution, and adaptations are all potential alternatives if the proper rights are available. Nothing should be touted as automatic income. Each requires agreements, sales efforts, and an understanding of the expenses and revenue-sharing obligations involved. The bigger industry challenge is to make ownership commercially viable. Being Heard advocates for Black-owned and led policies, spaces, development, and finance. It also contends that effective change necessitates actions that address both structural and urgent needs.</p>
 <p>For Canadian funders and commissioning groups, this involves determining whether funding develops Black firms or simply buys their creative labour. For producers, this involves incorporating rights strategy into development rather than waiting till delivery. The strongest indicator of progress is not just whose stories appear on Canadian screens, but whether the companies behind them retain assets, negotiating leverage, and the ability to grow.</p>
-

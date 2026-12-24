@@ -5,7 +5,7 @@
  *   pnpm seed                 # only fills what is missing; safe to run again
  *
  * Source: apps/cms/seed-files (the content that was moved off WordPress). Nothing an editor has changed
- * is overwritten: items that already exist (same web address) are skipped, and so are globals that have content.
+ * is overwritten (except articles named in SEED_UPDATE): items that already exist (same web address) are skipped, and so are globals that have content.
  */
 import { convertHTMLToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import { JSDOM } from 'jsdom'
@@ -29,6 +29,8 @@ const id24 = (() => {
 
 const payload: Payload = await getPayload({ config })
 const errors: string[] = []
+/** SEED_UPDATE=slug-one,slug-two: replace these existing articles with the seed file (after they changed on WordPress). */
+const UPDATE = new Set((process.env.SEED_UPDATE || '').split(',').filter(Boolean))
 
 const find = async (collection: any, where: any) =>
   (await payload.find({ collection, where, limit: 1, depth: 0, pagination: false, draft: true, overrideAccess: true })).docs[0] as any
@@ -146,7 +148,8 @@ for (const t of JSON.parse(read('data/tags.json')) as any[]) {
 }
 const authors = new Map<string, number>()
 for (const a of JSON.parse(read('data/authors.json')) as any[]) {
-  const doc = (await find('authors', { slug: { equals: a.slug } })) || (await create('authors', { name: a.name, slug: a.slug, generateSlug: false }))
+  const doc = (await find('authors', { slug: { equals: a.slug } })) || (await create('authors', { name: a.name, slug: a.slug, generateSlug: false, bio: a.bio || null }))
+  if (a.bio && !doc.bio) await payload.update({ collection: 'authors', id: doc.id, data: { bio: a.bio }, overrideAccess: true, context: CTX(), depth: 0 })
   authors.set(a.name, doc.id)
 }
 console.log(`categories ${cats.size}, tags ${tags.size}, authors ${authors.size}`)
@@ -158,14 +161,15 @@ await pool(readdirSync(path.join(DIR, 'posts')).filter((f) => f.endsWith('.md'))
     const [, head, body] = read(`posts/${f}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!
     const m = Object.fromEntries(head.split('\n').map((l) => [l.slice(0, l.indexOf(':')), JSON.parse(l.slice(l.indexOf(':') + 1))])) as any
     const slug = m.permalink.replace(/^\/|\/$/g, '')
-    if (await find('posts', { slug: { equals: slug } })) return
+    const have = await find('posts', { slug: { equals: slug } })
+    if (have && !UPDATE.has(slug)) return
     const missing = [...m.categories.filter((c: string) => !cats.has(c.trim())), ...m.postTags.filter((t: string) => !tags.has(t.trim()))]
     if (missing.length || !authors.has(m.author)) errors.push(`${slug}: unknown ${[...missing, authors.has(m.author) ? '' : m.author].join(', ')}`)
     const categories = m.categories.map((c: string) => cats.get(c.trim())).filter(Boolean)
     const suffix = ' – Black Business Magazine'
     const seoTitle = String(m.seoTitle || '')
     const plain = seoTitle.endsWith(suffix) ? seoTitle.slice(0, -suffix.length) : seoTitle
-    await create('posts', {
+    const data = {
       title: m.title,
       slug,
       generateSlug: false,
@@ -180,13 +184,15 @@ await pool(readdirSync(path.join(DIR, 'posts')).filter((f) => f.endsWith('.md'))
       contentUpdatedAt: `${m.modified || m.date}Z`,
       meta: { title: plain && plain !== m.title ? plain : null },
       _status: 'published',
-    })
+    }
+    if (have) await payload.update({ collection: 'posts', id: have.id, data: data as any, overrideAccess: true, context: CTX(), depth: 0 })
+    else await create('posts', data)
     if (++made % 25 === 0) console.log(`  ${made} articles`)
   } catch (e) {
     errors.push(`${f}: ${(e as Error).message}`)
   }
 })
-console.log(`articles added: ${made}`)
+console.log(`articles added or updated: ${made}`)
 
 // ---------- pages ----------
 const img = (p: string, alt: string) => media(`/images/${p}`, alt)

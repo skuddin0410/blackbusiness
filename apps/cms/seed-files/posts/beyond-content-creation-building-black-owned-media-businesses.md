@@ -3,10 +3,10 @@ title: "Beyond Content Creation – Building Black-Owned Media Businesses"
 seoTitle: "Beyond Content Creation – Building Black-Owned Media Businesses – Black Business Magazine"
 description: "By Dwania McLarty-Peele For Black Canadian media entrepreneurs, content creation is only the start. Building a corporation means deciding who owns the…"
 date: "2026-12-05T13:41:00"
-modified: "2026-12-05T13:42:21"
-author: "Sk Uddin"
-categories: ["Latest News"]
-postTags: []
+modified: "2026-12-09T11:50:39"
+author: "Dwania McLarty-Peele"
+categories: ["Black-Owned Media"]
+postTags: ["November 2026"]
 image: "/images/2026/11/bb-3.webp"
 imageAlt: "Beyond Content Creation – Building Black-Owned Media Businesses"
 permalink: "/beyond-content-creation-building-black-owned-media-businesses/"
@@ -26,12 +26,11 @@ layout: "post.njk"
 <p>A distribution partner can help media reach its target audiences, but reach should not be confused with ownership. A publication, podcast, or production company must understand what the platform or buyer owns and what the organization retains. For a production studio, this comprises the scope and length of the rights provided.</p>
 <p>The Canadian Intellectual Property Office distinguishes between an assignment, which transfers rights, and a licence, which allows specific uses while the rights holder retains ownership. For publishers and podcasters, distribution strategy includes access. Websites, newsletters, and membership systems can extend interactions beyond a single social feed, but they require investment and data management.</p>
 <p>As a result, audience ownership is a catch-all term rather than a legal right over individuals. Customers retain their privacy interests and communication preferences. When collecting, utilizing, or disclosing personal information, Canadian privacy guidelines encourage meaningful consent. A media company combines distribution reach with appropriate rights retention and permission-based audience relationships, rather than treating followers as the only asset.</p>
-<figure><img alt="" height="576" loading="lazy" src="/images/2026/12/Black-Business-Magazine-November-Feature-Images-2026.jpg" width="1024"></figure>
+<figure><img alt="" src="/images/2026/12/Black-Business-Magazine-November-Feature-Images-2026.jpg"/></figure>
 <p><strong>Expanding Without Losing the Company’s Purpose</strong></p>
 <p>Gonez Media’s announced expansion raises a growth question. In April 2026, Broadcast Dialogue revealed that the business planned to launch Now Canada and Now Vancouver, expanding the Now Toronto brand into new markets. That declaration shows intent rather than profitability or a completed expansion. It does, however, show the decisions a media pioneer must make when expanding beyond a single audience: hiring, local relevance, collaborations, and the ability to maintain standards.</p>
 <p>Growth can harm a corporation if new commitments outstrip revenue or dilute the traits that drew in customers. When developing project pipelines, production organizations face a similar challenge. More commissions necessitate development resources, delivery, and unambiguous accountability for contracts and budgets.</p>
 <p><strong>Black Canadian media ownership becomes relevant when founders make decisions based on understanding rather than necessity. Success is measured by more</strong> <strong>than just</strong> <strong>the number of tales published. It depends on</strong> <strong>whether</strong> <strong>the company retains assets, generates</strong> <strong>consistent revenue,</strong> <strong>and</strong> <strong>maintains enough control to serve its audience while supporting the people who create the work.</strong></p>
-<figure><img alt="" height="576" loading="lazy" src="/images/2026/11/bb-4.webp" width="1024"></figure>
+<figure><img alt="" src="/images/2026/11/bb-4.webp"/></figure>
 <p><em>Image Courtesy: Canva</em></p>
 <p><strong><em>Disclaimer:</em></strong> <em>This article is for informational purposes only. Black Business Magazine does not endorse or guarantee any products, services, organizations, or individuals mentioned. Readers are encouraged to conduct their own research and due diligence before making any business, financial, or personal decisions.</em></p>
-
