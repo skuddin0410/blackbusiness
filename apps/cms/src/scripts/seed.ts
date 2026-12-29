@@ -397,7 +397,7 @@ await seedGlobal('advertise-page', (d) => !d.title, {
   steps: ['Tell us your goal, audience and budget.', 'We send a media kit and a proposal with dates and rates.', 'You approve the plan and send your materials, or we create them with you.', 'Your campaign goes live, and we send you a results report.'].map((text) => ({ text })),
   rates: 'Contact us for rates.',
   ctaTitle: "Let's plan your campaign",
-  ctaEmails: 'sk@canadiansme.ca\nraoof@canadiansme.ca',
+  ctaEmails: 'raoof@canadiansme.ca',
   ctaPhone: '+1 437 778 4446',
 })
 
