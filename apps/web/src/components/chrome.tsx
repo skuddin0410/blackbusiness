@@ -108,7 +108,6 @@ export const Footer = ({ c }: { c: ChromeData }) => (
           </a>
         ))}
         <a href="/feed/">RSS feed</a>
-        {c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : null}
       </div>
     </div>
     <div className="wrap base">

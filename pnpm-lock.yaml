@@ -111,7 +111,7 @@ importers:
       '@fontsource/inter':
         specifier: 5.2.8
         version: 5.2.8
-      '@fontsource/red-hat-display':
+      '@fontsource/plus-jakarta-sans':
         specifier: 5.2.8
         version: 5.2.8
       next:
@@ -911,8 +911,8 @@ packages:
   '@fontsource/inter@5.2.8':
     resolution: {integrity: sha512-P6r5WnJoKiNVV+zvW2xM13gNdFhAEpQ9dQJHt3naLvfg+LkF2ldgSLiF4T41lf1SQCM9QmkqPTn4TH568IRagg==}
 
-  '@fontsource/red-hat-display@5.2.8':
-    resolution: {integrity: sha512-nvM6ckA1ZbTNV2eguVbiPwCD68dDddmEGsS4T3zlCw1hBU+idpuEz1FQe0qmlufntyV8PxgCL588GMYXmCNbcQ==}
+  '@fontsource/plus-jakarta-sans@5.2.8':
+    resolution: {integrity: sha512-P5qE49fqdeD+7DXH1KBxmMPlB17LTz1zvBhFH0tFzfnYTKVJVyb0pR6plh0ZGXxcB+Oayb54FZZw3V42/DawTw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3673,7 +3673,7 @@ snapshots:
 
   '@fontsource/inter@5.2.8': {}
 
-  '@fontsource/red-hat-display@5.2.8': {}
+  '@fontsource/plus-jakarta-sans@5.2.8': {}
 
   '@img/colour@1.1.0': {}
 

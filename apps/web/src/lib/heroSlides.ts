@@ -3,7 +3,10 @@
  * issue covers on read.canadiansme.ca; the links are the matching interview here and the issue there.
  */
 export type HeroSlide = {
-  image: string
+  /** The issue's front page. */
+  cover: string
+  /** Page of the article in the issue, as printed on the cover. */
+  page: number
   month: string
   issueNo: number
   name: string
@@ -19,7 +22,8 @@ const read = (issue: string) => `https://read.canadiansme.ca/read?issue=${issue}
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    image: '/assets/hero/chipo-dube',
+    cover: 'https://sjxxehyzetahrlocnwet.supabase.co/storage/v1/object/public/covers/f69193da-7859-433c-bc7e-936964a5515f-1797932356844.jpg',
+    page: 5,
     month: 'December',
     issueNo: 11,
     name: 'Chipo Dube',
@@ -30,7 +34,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     issue: read('black-business-december-2026'),
   },
   {
-    image: '/assets/hero/brandon-gonez',
+    cover: 'https://sjxxehyzetahrlocnwet.supabase.co/storage/v1/object/public/covers/dca52953-22b9-45db-8a1b-974dcc599c6d.jpg',
+    page: 5,
     month: 'November',
     issueNo: 10,
     name: 'Brandon Gonez',

@@ -8,16 +8,14 @@ import { getChrome } from '@/lib/cms'
 import { ld, NOINDEX, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 import '@fontsource/inter/latin-400.css'
-import '@fontsource/inter/latin-400-italic.css'
 import '@fontsource/inter/latin-500.css'
 import '@fontsource/inter/latin-600.css'
 import '@fontsource/inter/latin-700.css'
-import '@fontsource/red-hat-display/latin-600.css'
-import '@fontsource/red-hat-display/latin-700.css'
-import '@fontsource/red-hat-display/latin-800.css'
-import '@fontsource/red-hat-display/latin-900.css'
+import '@fontsource/plus-jakarta-sans/latin-600.css'
+import '@fontsource/plus-jakarta-sans/latin-700.css'
 import './site.css'
 import './extra.css'
+import './brand.css'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,7 +26,7 @@ export const metadata: Metadata = {
   icons: { icon: '/assets/favicon.png', apple: '/assets/favicon.png' },
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.split(',').map((v) => v.trim()) } } : {}),
 }
-export const viewport: Viewport = { themeColor: '#111114', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#060A17', width: 'device-width', initialScale: 1 }
 
 const GA_ID = (process.env.GA_ID || '').trim()
 const PIXEL_ID = (process.env.META_PIXEL_ID || '').trim()

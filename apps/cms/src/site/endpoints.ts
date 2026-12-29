@@ -9,12 +9,12 @@
 import { sql } from '@payloadcms/db-postgres'
 import type { Endpoint, Payload, PayloadRequest, Where } from 'payload'
 
-import type { Ad, AdvertiseData, AuthorInfo, Card, ChromeData, DirectoryData, EventItem, EventsData, HomeData, Issue, Link, ListData, ListKind, MenuItem, PageBlock, PageData, PostData, Resolved, SitemapEntry, Topic } from '@blackbusiness/shared'
+import type { Ad, AdvertiseData, AuthorInfo, Card, ChromeData, DirectoryData, EventItem, EventsData, HomeData, Issue, Link, ListData, ListKind, MenuItem, PageBlock, PageData, PostData, RecentIssue, Resolved, SitemapEntry, Topic } from '@blackbusiness/shared'
 import { lexicalToHtml } from '@blackbusiness/shared'
-import { latestReaderIssue, readerEmbed, readerIssue, readerLibrary, readerLink, readerMonth, readerSlug } from '../utilities/reader'
+import { latestReaderIssue, readerEmbed, readerIssue, readerIssues, readerLibrary, readerLink, readerMonth, readerSlug } from '../utilities/reader'
 import { getServerURL, getSiteURL } from '../utilities/revalidate'
 import { sanitizeHtml } from '../utilities/sanitizeHtml'
-import { card, catsOf, fmtShort, img, leadFor, menuCategories, obj, rows, seoFor, str, type Doc } from './common'
+import { articleParts, card, catsOf, cleanExcerpt, fmtShort, img, leadFor, menuCategories, obj, rows, seoFor, playerIn, str, type Doc } from './common'
 import { optimizeArticleImages } from './postImages'
 
 const PUBLIC = { overrideAccess: false as const, draft: false as const }
@@ -52,6 +52,13 @@ const postsPage = (payload: Payload, where: Where | undefined, limit: number, pa
   payload.find({ collection: 'posts', where: and(published, where), sort, limit, page, depth: 1, select: CARD_SELECT, ...PUBLIC })
 const cards = async (payload: Payload, where: Where | undefined, limit: number, size: 'card' | 'large' = 'card'): Promise<Card[]> =>
   ((await postsPage(payload, where, limit)).docs as Doc[]).map((d) => card(d, ctx().base, size))
+/** Adds each episode's audio player to podcast cards. */
+async function withPlayers(payload: Payload, list: Card[]): Promise<Card[]> {
+  if (!list.length) return list
+  const r = await payload.find({ collection: 'posts', where: { id: { in: list.map((c) => c.id) } }, limit: list.length, depth: 0, pagination: false, select: { content: true, legacyHtml: true }, ...PUBLIC })
+  const by = new Map((r.docs as Doc[]).map((d) => [String(d.id), playerIn(`${JSON.stringify(d.content || '')} ${str(d.legacyHtml)}`)]))
+  return list.map((c) => (by.get(String(c.id)) ? { ...c, player: by.get(String(c.id)) } : c))
+}
 const inCats = (ids: unknown[]): Where => ({ categories: { in: ids } }) as Where
 /** Hand-picked articles, in the picked order. */
 async function picked(payload: Payload, ids: unknown[], size: 'card' | 'large' = 'card'): Promise<Card[]> {
@@ -99,6 +106,12 @@ async function issueFor(pinned: string): Promise<Issue> {
   const i = slug ? await readerIssue(slug).catch(() => null) : await latestReaderIssue()
   if (i) return { url: readerLink(i.slug), embed: readerEmbed(readerLink(i.slug)), month: readerMonth(i), cover: str(i.cover_url), title: str(i.cover_story_title || i.title) }
   return { url: slug ? readerLink(slug) : readerLibrary(), embed: slug ? readerEmbed(readerLink(slug)) : '', month: '', cover: '', title: '' }
+}
+
+/** The newest issues with a cover, for the row of covers. */
+async function recentIssues(): Promise<RecentIssue[]> {
+  const list = await readerIssues(9).catch(() => [])
+  return list.filter((i) => i.issue_date && i.cover_url).map((i) => ({ month: readerMonth(i), url: readerLink(i.slug), cover: str(i.cover_url) }))
 }
 
 /** The main menu. A drop-down's card shows the picked article, else the newest one from the categories it links to. */
@@ -190,11 +203,11 @@ async function pageBlocks(payload: Payload, list: unknown, base: string): Promis
         out.push({ type: 'iconList', ...common, img: img(b.image, base, 'large'), imageSide: side(b.imageSide), background: bg(b.background), items: rows<Doc>(b.items).map((i) => ({ title: str(i.title), text: str(i.text) })) })
         break
       case 'magazine':
-        out.push({ type: 'magazine', ...common, paragraphs: paras(b.body), issue: await issueFor(str(b.url) || str((await global(payload, 'site-settings', 0)).issueUrl)) })
+        out.push({ type: 'magazine', ...common, paragraphs: paras(b.body), issue: await issueFor(str(b.url) || str((await global(payload, 'site-settings', 0)).issueUrl)), recent: await recentIssues() })
         break
       case 'postGrid': {
         const ids = idsOf(b.categories)
-        out.push({ type: 'postGrid', ...common, posts: await cards(payload, ids.length ? inCats(ids) : undefined, Math.min(24, Math.max(1, Number(b.count) || 6))), ...button, background: bg(b.background) })
+        out.push({ type: 'postGrid', ...common, posts: await withPlayers(payload, await cards(payload, ids.length ? inCats(ids) : undefined, Math.min(24, Math.max(1, Number(b.count) || 6)))), ...button, background: bg(b.background) })
         break
       }
       case 'videoGrid':
@@ -328,9 +341,12 @@ export const siteEndpoints: Endpoint[] = [
     const chosen = await picked(p, idsOf(d.relatedPosts).slice(0, 4))
     const more = chosen.length < 4 ? await cards(p, and(notThis, cats[0] ? inCats([cats[0].id]) : undefined), 8) : []
     const media = obj(d.featuredImage)
-    const html = await optimizeArticleImages(sanitizeHtml(bodyHtml(d)), p, (u) => (u.startsWith('/') ? `${base}${u}` : u))
-    const excerpt = str(d.excerpt)
+    const parts = articleParts(await optimizeArticleImages(sanitizeHtml(bodyHtml(d)), p, (u) => (u.startsWith('/') ? `${base}${u}` : u)))
+    const html = parts.html
+    const excerpt = cleanExcerpt(str(d.excerpt))
     const audio = obj(d.audio)
+    // The name printed in the article wins over the account that uploaded it.
+    const writer = (parts.by && (await findOne(p, 'authors', { name: { like: parts.by.replace(/[-\s]+/g, ' ').split(' ').pop()! } }, 1))) || rows<Doc>(d.authors).map(obj).find(Boolean) || null
     const data: PostData = {
       seo: seoFor({ title: str(d.title), description: excerpt, path: `/${str(d.slug)}/`, site, meta: obj(d.meta), image: img(media, base, 'og')?.src }),
       post: {
@@ -352,7 +368,9 @@ export const siteEndpoints: Endpoint[] = [
         img: img(media, base, 'xlarge'),
         imgCaption: str(media?.credit || media?.caption),
         audio: str(audio?.url) ? (str(audio!.url).startsWith('/') ? `${base}${audio!.url}` : str(audio!.url)) : '',
-        author: authorInfo(rows<Doc>(d.authors).map(obj).find(Boolean) ?? null, base),
+        player: parts.player,
+        author: authorInfo(writer, base),
+        credit: parts.player ? '' : parts.interview || cats.some((c) => ['email-interview', 'business-woman-of-the-month'].includes(str(c.slug))) ? 'Interview by' : 'Words by',
       },
       related: [...chosen, ...more.filter((c) => !chosen.some((x) => x.id === c.id))].slice(0, 4),
     }
@@ -426,7 +444,7 @@ export const siteEndpoints: Endpoint[] = [
       kicker: { category: 'Category', tag: 'Tag', author: 'Author', latest: 'Archive', search: 'Search' }[kind],
       title,
       description,
-      posts: (r.docs as Doc[]).map((d) => card(d, base)),
+      posts: await (slug === 'podcast' ? withPlayers : async (_: Payload, l: Card[]) => l)(p, (r.docs as Doc[]).map((d) => card(d, base))),
       page,
       totalPages: r.totalPages || 1,
       total: r.totalDocs || 0,

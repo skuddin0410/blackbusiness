@@ -5,7 +5,16 @@ import { absolute, ld, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 import { Arrow, Card, initial, newTab, Pic, Rich } from './cards'
 import { Sidebar } from './chrome'
-import { CopyLink, Form } from './client'
+import { CopyLink, Episode, Form, Orgs } from './client'
+
+const monogram = (name: string) =>
+  (/^SK\b/i.test(name) ? 'SK' : name.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('')).toUpperCase()
+const Mic = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+  </svg>
+)
 
 /* ---------- article ---------- */
 export const Article = ({ d, c }: { d: PostData; c: ChromeData }) => {
@@ -58,21 +67,20 @@ export const Article = ({ d, c }: { d: PostData; c: ChromeData }) => {
       <div className="wrap withside">
         <article>
           <header className="ahead">
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {p.cats.map((x) => (
-                <a className="tag" href={x.href} key={x.href}>
-                  {x.name}
-                </a>
-              ))}
+            <div className="akick">
+              {cat ? <a href={cat.href}>{cat.name}</a> : null}
+              <span>{p.player ? 'Listen and read' : `${p.minutes} min read`}</span>
             </div>
             <h1>{p.title}</h1>
             <div className="arow">
               <div className="author">
-                <span className="av">{initial(p.author?.name || SITE_NAME)}</span>
+                <span className="av">{p.player ? <Mic /> : monogram(p.author?.name || SITE_NAME)}</span>
                 <div>
-                  <b>{p.author ? <a href={p.author.href}>{p.author.name}</a> : SITE_NAME}</b>
+                  {p.credit ? <span className="lab">{p.credit}</span> : null}
+                  <b>{p.player ? 'Black Business Podcast' : p.author ? <a href={p.author.href}>{p.author.name}</a> : SITE_NAME}</b>
                   <span className="meta">
-                    Published <time dateTime={p.iso}>{p.date}</time> · {p.minutes} min read
+                    {!p.player && p.author?.jobTitle ? `${p.author.jobTitle} · ` : ''}
+                    <time dateTime={p.iso}>{p.date}</time>
                   </span>
                 </div>
               </div>
@@ -100,6 +108,12 @@ export const Article = ({ d, c }: { d: PostData; c: ChromeData }) => {
               {p.imgCaption ? <figcaption className="imgcap">{p.imgCaption}</figcaption> : null}
             </figure>
           ) : null}
+          {p.player ? (
+            <section className="listen" aria-label="Listen to the episode">
+              <span className="lab">Listen to the episode</span>
+              <iframe src={`${p.player}?dark=true`} title={`Listen: ${p.title}`} height={200} loading="lazy" />
+            </section>
+          ) : null}
           {p.audio ? (
             <div className="aud">
               <audio controls preload="none" src={p.audio} />
@@ -116,21 +130,21 @@ export const Article = ({ d, c }: { d: PostData; c: ChromeData }) => {
               ))}
             </div>
           ) : null}
-          {p.author ? (
-            <div className="authorbox">
-              <span className="av">{initial(p.author.name)}</span>
+          {p.author && !p.player ? (
+            <aside className="writer">
+              <span className="av">{p.author.avatar ? <Pic img={p.author.avatar} alt="" /> : monogram(p.author.name)}</span>
               <div>
-                <div className="meta">Written by</div>
-                <b style={{ fontSize: 18 }}>
+                <span className="lab">{p.credit === 'Interview by' ? 'The interviewer' : 'The writer'}</span>
+                <h2>
                   <a href={p.author.href}>{p.author.name}</a>
-                </b>
-                {p.author.jobTitle ? <div className="meta">{p.author.jobTitle}</div> : null}
-                {p.author.bio ? <p style={{ margin: '6px 0' }}>{p.author.bio}</p> : null}
-                <div className="meta">
-                  <a href={p.author.href}>More stories by {p.author.name} →</a>
-                </div>
+                </h2>
+                {p.author.jobTitle ? <p className="role">{p.author.jobTitle}</p> : null}
+                {p.author.bio ? <p className="clamp3">{p.author.bio.split('\n')[0]}</p> : null}
+                <a className="btn line" href={p.author.href}>
+                  More from {p.author.name} <Arrow />
+                </a>
               </div>
-            </div>
+            </aside>
           ) : null}
         </article>
         <Sidebar c={c} />
@@ -160,11 +174,11 @@ export const Pager = ({ d, query }: { d: ListData; query?: string }) => {
   const href = (n: number) => (d.kind === 'search' ? `/search/?q=${encodeURIComponent(query || '')}${n > 1 ? `&page=${n}` : ''}` : n === 1 ? d.basePath : d.kind === 'latest' ? `/page/${n}/` : `${d.basePath}page/${n}/`)
   return (
     <nav className="pager" aria-label="Pages">
-      {d.page > 1 ? <a href={href(d.page - 1)}>← Newer</a> : null}
+      {d.page > 1 ? <a href={href(d.page - 1)} className="pv">← Previous</a> : null}
       <span>
         Page {d.page} of {d.totalPages}
       </span>
-      {d.page < d.totalPages ? <a href={href(d.page + 1)}>Older →</a> : null}
+      {d.page < d.totalPages ? <a href={href(d.page + 1)} className="nx">Next →</a> : null}
     </nav>
   )
 }
@@ -175,7 +189,13 @@ export const List = ({ d }: { d: ListData }) => (
       <h1 className="serif">{d.title}</h1>
       {d.description ? <p className="meta">{d.description}</p> : null}
     </div>
-    {d.posts.length ? (
+    {d.posts.some((p) => p.player) ? (
+      <div className="epis">
+        {d.posts.map((p) => (
+          <Episode key={p.id} p={p} />
+        ))}
+      </div>
+    ) : d.posts.length ? (
       <div className="g4" style={{ marginBottom: 12 }}>
         {d.posts.map((p) => (
           <Card key={p.id} p={p} />
@@ -268,53 +288,97 @@ const Block = ({ b }: { b: PageBlock }) => {
         b.background === 'light',
       )
     case 'magazine':
-      return sec(
-        <>
-          <Kicker text={b.kicker} />
-          {b.title ? <h2>{b.title}</h2> : null}
-          {b.paragraphs.map((t, i) => (
-            <p key={i}>
-              <Rich text={t} />
-            </p>
-          ))}
-          {b.issue.embed ? <iframe className="reader" src={b.issue.embed} title={b.issue.title || 'Black Business Magazine'} loading="lazy" allowFullScreen /> : null}
-          <p style={{ marginTop: 18 }}>
-            <Btn label={b.issue.month ? `Open the ${b.issue.month} issue` : 'Open the magazine'} href={b.issue.url} dark />
-          </p>
-        </>,
-        false,
-        'magazine',
+      return (
+        <section className="magband" id="magazine">
+          <div className="wrap">
+            <div className="magtop">
+              {b.issue.cover ? (
+                <a className="magcover" href={b.issue.url} {...newTab(b.issue.url)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.issue.cover} alt={`Front page of Black Business Magazine${b.issue.month ? `, ${b.issue.month}` : ''}`} />
+                </a>
+              ) : null}
+              <div>
+                <span className="lab gold">{b.issue.month ? `Latest issue · ${b.issue.month}` : b.kicker}</span>
+                {b.title ? <h2>{b.title}</h2> : null}
+                {b.paragraphs.map((t, i) => (
+                  <p key={i}>
+                    <Rich text={t} />
+                  </p>
+                ))}
+                <div className="cs-btns">
+                  <a className="btn" href={b.issue.url} {...newTab(b.issue.url)}>
+                    Read the {b.issue.month || 'latest'} issue <Arrow />
+                  </a>
+                  <a className="btn line" href="/subscription/">
+                    Subscribe Free
+                  </a>
+                </div>
+              </div>
+            </div>
+            {b.recent.length > 1 ? (
+              <>
+                <h3 className="magmore">More issues</h3>
+                <div className="magrow">
+                  {b.recent
+                    .filter((x) => x.url !== b.issue.url)
+                    .slice(0, 6)
+                    .map((x) => (
+                      <a key={x.url} href={x.url} {...newTab(x.url)}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={x.cover} alt={`Front page, ${x.month}`} loading="lazy" />
+                        <span>{x.month}</span>
+                      </a>
+                    ))}
+                </div>
+              </>
+            ) : null}
+          </div>
+        </section>
       )
     case 'postGrid':
       return sec(
         <>
           <Kicker text={b.kicker} />
           {b.title ? <h2>{b.title}</h2> : null}
-          <div className="g3" style={{ margin: '22px 0 26px' }}>
-            {b.posts.map((p) => (
-              <Card key={p.id} p={p} />
-            ))}
-          </div>
+          {b.posts.some((p) => p.player) ? (
+            <div className="epis">
+              {b.posts.map((p) => (
+                <Episode key={p.id} p={p} />
+              ))}
+            </div>
+          ) : (
+            <div className="g3" style={{ margin: '22px 0 26px' }}>
+              {b.posts.map((p) => (
+                <Card key={p.id} p={p} />
+              ))}
+            </div>
+          )}
           <Btn label={b.buttonLabel} href={b.buttonHref} dark />
         </>,
         b.background === 'light',
       )
     case 'videoGrid':
-      return sec(
-        <>
-          <Kicker text={b.kicker} />
-          {b.title ? <h2>{b.title}</h2> : null}
-          <div className="vids" style={{ margin: '22px 0 26px' }}>
-            {b.videos.map((v, i) => (
-              <div key={v.id}>
-                <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`} title={v.title || `Video ${i + 1}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-                {v.title ? <h3>{v.title}</h3> : null}
-              </div>
-            ))}
+      return (
+        <section className="vidband">
+          <div className="wrap">
+            {b.kicker ? <span className="lab gold">{b.kicker}</span> : null}
+            {b.title ? <h2>{b.title}</h2> : null}
+            <div className="vidgrid">
+              {b.videos.map((v, i) => (
+                <div key={v.id}>
+                  <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`} title={v.title || `Video ${i + 1}`} loading={i ? 'lazy' : undefined} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+                  {v.title ? <h3>{v.title}</h3> : null}
+                </div>
+              ))}
+            </div>
+            {b.buttonLabel && b.buttonHref ? (
+              <a className="btn line" href={b.buttonHref} {...newTab(b.buttonHref)}>
+                {/youtube/i.test(b.buttonHref) ? 'More videos on YouTube' : b.buttonLabel} <Arrow />
+              </a>
+            ) : null}
           </div>
-          <Btn label={b.buttonLabel} href={b.buttonHref} dark />
-        </>,
-        b.background === 'light',
+        </section>
       )
     case 'authors':
       return sec(
@@ -430,28 +494,23 @@ export const Page = ({ d }: { d: PageData }) => (
 
 export const Directory = ({ d }: { d: DirectoryData }) => (
   <>
-    <PageHead title={d.page.title}>{d.page.intro ? <p style={{ fontSize: 18, maxWidth: 760, marginBottom: 0 }}>{d.page.intro}</p> : null}</PageHead>
-    <div className="wrap orgs">
-      {d.items.map((o) => (
-        <section className="org" key={o.name}>
-          <div className="lg">
-            <Pic img={o.logo} alt="" />
-          </div>
-          <div className="bd">
-            <h2>{o.name}</h2>
-            {o.paragraphs.map((t, i) => (
-              <p key={i}>
-                <Rich text={t} />
-              </p>
-            ))}
-            {o.url ? (
-              <a className="btn sm" href={o.url} {...newTab(o.url)} aria-label={`${o.button}: ${o.name}`}>
-                {o.button}
-              </a>
-            ) : null}
-          </div>
-        </section>
-      ))}
+    <section className="dirhead">
+      <div className="wrap">
+        <span className="lab gold">Funding and support</span>
+        <h1>{d.page.title}</h1>
+        {d.page.intro ? <p>{d.page.intro}</p> : null}
+        <div className="dirlinks">
+          <a className="btn" href="/category/funding/">
+            Funding articles <Arrow />
+          </a>
+          <a className="btn line" href="/category/procurement/">
+            Winning contracts
+          </a>
+        </div>
+      </div>
+    </section>
+    <div className="wrap">
+      <Orgs items={d.items} />
     </div>
   </>
 )

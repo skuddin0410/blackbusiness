@@ -131,7 +131,7 @@ export const card = (p: Doc, base: string, size: 'card' | 'large' = 'card'): Car
     id: p.id,
     href: postHref(p),
     title: str(p.title),
-    excerpt: clip(str(p.excerpt), 220),
+    excerpt: cleanExcerpt(clip(str(p.excerpt), 220)),
     date: fmtShort(p.publishedAt),
     iso: str(p.publishedAt),
     cat: str(cats[0]?.title),
@@ -147,6 +147,44 @@ export const catsOf = (p: Doc | null): Doc[] => {
   const all = [categoryOf(p), ...rows(p?.categories).map(obj)].filter((c): c is Doc => Boolean(c))
   return all.filter((c, i) => all.findIndex((x) => String(x.id) === String(c.id)) === i)
 }
+
+const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
+const PLAYER = /<iframe[^>]+src="(https:\/\/player\.simplecast\.com\/[\w-]+)[^"]*"[^>]*>\s*<\/iframe>/i
+/** Address of the podcast player in an article's text (or in its stored JSON), else "". */
+export const playerIn = (text: string): string => /https:\/\/player\.simplecast\.com\/[\w-]+/.exec(text)?.[0] || ''
+
+/**
+ * Article text as the website sets it. WordPress left layout inside the text: whole paragraphs in italics, a bold
+ * "Interview By …" line and the podcast player. The words stay; the by-line and player move to their own places.
+ */
+export const articleParts = (html: string): { html: string; by: string; interview: boolean; player: string } => {
+  const player = PLAYER.exec(html)?.[1] || ''
+  let out = (player ? html.replace(PLAYER, '') : html).replace(/<\/?(?:em|i)(?:\s[^>]*)?>/gi, '')
+  let by = ''
+  let interview = false
+  let n = 0
+  out = out.replace(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi, (all, inner: string) => {
+    n++
+    const t = plain(inner)
+    const m = n <= 4 && !by ? /^(interview(?:ed)?\s+by|written\s+by|by)\s+([A-Z][\w.'’-]+(?:\s+[A-Z][\w.'’-]+){1,3})$/i.exec(t) : null
+    if (m) {
+      by = m[2]
+      interview = /^interview/i.test(m[1])
+      return ''
+    }
+    if (/^image courtesy\b/i.test(t) && t.length < 90) return `<p class="imgcap">${inner}</p>`
+    // A paragraph that is one bold question is an interview question.
+    if (/^\s*<strong>[\s\S]*<\/strong>\s*$/i.test(inner) && /\?$/.test(t)) return `<h3 class="q">${inner.replace(/<\/?strong>/gi, '')}</h3>`
+    // A short line all in bold is a subheading.
+    if (/^\s*<strong>[^<]*<\/strong>\s*$/i.test(inner) && t.length < 90 && !/[.:,!]$/.test(t)) return `<h3>${inner.replace(/<\/?strong>/gi, '').trim()}</h3>`
+    return all
+  })
+  // The opening paragraph is the standfirst.
+  out = out.replace(/^\s*<p>([\s\S]*?)<\/p>/i, (all, inner: string) => (plain(inner).length > 60 && plain(inner).length < 480 ? `<p class="lede">${inner}</p>` : all))
+  return { html: out, by, interview, player }
+}
+/** "By SK Uddin Black Canadian creativity…" -> "Black Canadian creativity…" (WordPress put the by-line in the excerpt). */
+export const cleanExcerpt = (t: string): string => t.replace(/^(?:interview\s+)?by\s+(?:SK Uddin|Dwania McLarty[- ]Peele|Norman Musengimana|Kripa Anand|Maheen Bari)\s+/i, '')
 
 /** The page's opening paragraph is only shown when the article text does not already contain it. */
 export const leadFor = (excerpt: string, html: string): string => {

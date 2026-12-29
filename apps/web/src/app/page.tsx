@@ -37,7 +37,7 @@ const TopicBlock = ({ b }: { b: HomeTopicBlock }) => {
             <h3>{first.title}</h3>
             <p className="clamp3">{first.excerpt}</p>
             <span className="meta">
-              {first.author} · {first.date} · {first.minutes} min read
+              {first.date} · {first.minutes} min read
             </span>
           </a>
           <div>
@@ -102,8 +102,8 @@ export default async function Home() {
                     <span className="meta">
                       <b>Interview</b> · {p.date}
                     </span>
-                    <a className="btn sm" href={p.href} aria-label={`Read the interview: ${p.title}`}>
-                      Read the interview
+                    <a className="btn sm" href={p.href} aria-label={`Read the article: ${p.title}`}>
+                      Read the article
                     </a>
                   </div>
                 </div>
@@ -242,18 +242,24 @@ export default async function Home() {
       </section>
 
       <section className="wrap sec g3">
-        <div className="box">
+        <div className="box podbox">
           <h2>Podcast</h2>
           {h.podcast ? (
-            <a href={h.podcast.href}>
+            <a href="/podcast/">
               <span className="thumb">
                 <Pic img={h.podcast.img} />
+                <span className="playdot" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
               </span>
-              <span style={{ display: 'block', fontWeight: 700, margin: '12px 0' }}>{h.podcast.title}</span>
+              <span className="lab">Latest episode</span>
+              <b>{h.podcast.title}</b>
             </a>
           ) : null}
           <a className="btn" href="/podcast/">
-            All episodes
+            Watch and listen
           </a>
         </div>
         <div className="box">

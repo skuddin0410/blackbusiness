@@ -1,9 +1,9 @@
 'use client'
 
-import type { Card as CardData, FormType, Link, MenuFeature, MenuItem } from '@blackbusiness/shared'
+import type { Card as CardData, DirectoryData, FormType, Link, MenuFeature, MenuItem } from '@blackbusiness/shared'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
-import { Arrow, Card, newTab, Pic } from './cards'
+import { Arrow, Card, newTab, Pic, Rich } from './cards'
 import MegaIcon, { linkIcon } from './MegaIcon'
 
 /** The picture card on the right of a drop-down: the newest article, or the magazine's latest issue. */
@@ -179,20 +179,26 @@ export function Menu({ items }: { items: MenuItem[] }) {
 /** Latest News strip with its two arrows. */
 export function Ticker({ children }: { children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
-  const move = (left: number) => track.current?.scrollBy({ left, behavior: 'smooth' })
+  /** One step per click; past the last story it starts again. */
+  const move = (dir: 1 | -1) => {
+    const t = track.current
+    if (!t) return
+    const step = (t.firstElementChild as HTMLElement | null)?.offsetWidth || 300
+    const end = t.scrollLeft + t.clientWidth >= t.scrollWidth - 8
+    const left = dir > 0 ? (end ? 0 : t.scrollLeft + step) : t.scrollLeft < 8 ? t.scrollWidth : t.scrollLeft - step
+    t.scrollTo({ left, behavior: 'smooth' })
+  }
   return (
     <>
+      <button className="tk-arrow" type="button" aria-label="Previous news" onClick={() => move(-1)}>
+        ‹
+      </button>
       <div className="track" ref={track}>
         {children}
       </div>
-      <div className="arrows">
-        <button type="button" aria-label="Previous" onClick={() => move(-400)}>
-          ‹
-        </button>
-        <button type="button" aria-label="Next" onClick={() => move(400)}>
-          ›
-        </button>
-      </div>
+      <button className="tk-arrow" type="button" aria-label="Next news" onClick={() => move(1)}>
+        ›
+      </button>
     </>
   )
 }
@@ -275,5 +281,91 @@ export function Form({ type, className, thanks, children, style }: { type: FormT
         {s.ok ? thanks : s.error}
       </p>
     </form>
+  )
+}
+
+/** A podcast episode: picture, title and a play button that opens the player in place. */
+export function Episode({ p, n }: { p: CardData; n?: number }) {
+  const [on, setOn] = useState(false)
+  return (
+    <article className="epi">
+      <a className="thumb" href={p.href} tabIndex={-1} aria-hidden="true">
+        <Pic img={p.img} alt="" />
+      </a>
+      <div className="epi-b">
+        <span className="lab">
+          {n ? `Episode ${n} · ` : ''}
+          {p.date}
+        </span>
+        <h3>
+          <a href={p.href}>{p.title}</a>
+        </h3>
+        {on && p.player ? (
+          <iframe src={`${p.player}?dark=true`} title={`Listen: ${p.title}`} height={200} allow="autoplay" />
+        ) : (
+          <>
+            <p className="clamp2">{p.excerpt}</p>
+            <div className="epi-a">
+              {p.player ? (
+                <button type="button" className="playbtn" onClick={() => setOn(true)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  Listen now
+                </button>
+              ) : null}
+              <a className="txt" href={p.href}>
+                Episode notes
+              </a>
+            </div>
+          </>
+        )}
+      </div>
+    </article>
+  )
+}
+
+const KINDS = ['Funding', 'Programs and training', 'Networks and associations'] as const
+const kindOf = (name: string): (typeof KINDS)[number] =>
+  /credit|financ|fund\b|capital|ventures’|loan/i.test(name) ? 'Funding' : /program|network’s|liftoff|accelerat|alliance|founders network|project|leadership/i.test(name) ? 'Programs and training' : 'Networks and associations'
+
+/** Programs and organizations, with buttons to show one kind at a time. */
+export function Orgs({ items }: { items: DirectoryData['items'] }) {
+  const [kind, setKind] = useState('')
+  const all = items.map((o) => ({ ...o, kind: kindOf(o.name) }))
+  const show = all.filter((o) => !kind || o.kind === kind)
+  return (
+    <>
+      <div className="chips orgchips" role="group" aria-label="Show">
+        {['', ...KINDS].map((k) => (
+          <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)}>
+            {k || 'All'} <span>{k ? all.filter((o) => o.kind === k).length : all.length}</span>
+          </button>
+        ))}
+      </div>
+      <div className="orgs">
+        {show.map((o) => (
+          <section className="org" key={o.name}>
+            <div className="lg">
+              <Pic img={o.logo} alt="" />
+            </div>
+            <div className="bd">
+              <span className="lab">{o.kind}</span>
+              <h2>{o.name}</h2>
+              {o.paragraphs.map((t, i) => (
+                <p key={i}>
+                  <Rich text={t} />
+                </p>
+              ))}
+              {o.url ? (
+                <a className="btn sm" href={o.url} {...newTab(o.url)} aria-label={`${o.button}: ${o.name}`}>
+                  {o.button} <Arrow />
+                </a>
+              ) : null}
+            </div>
+          </section>
+        ))}
+      </div>
+    </>
   )
 }

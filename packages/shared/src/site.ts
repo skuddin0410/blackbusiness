@@ -23,6 +23,8 @@ export type Card = {
   author: string
   minutes: number
   img: Img | null
+  /** Podcast articles: the address of the episode's audio player. */
+  player?: string
 }
 
 export type Ad = { img: Img | null; href: string; alt: string }
@@ -83,7 +85,11 @@ export type PostData = {
     img: Img | null
     imgCaption: string
     audio: string
+    /** Podcast articles: the address of the episode's audio player (taken out of the text). */
+    player: string
     author: AuthorInfo | null
+    /** What the author did: "Interview by", "Words by" or "" for podcast episodes. */
+    credit: string
   }
   related: Card[]
 }
@@ -102,12 +108,15 @@ export type ListData = {
   basePath: string
 }
 
+/** An issue of the magazine on read.canadiansme.ca. */
+export type RecentIssue = { month: string; url: string; cover: string }
+
 type Bg = 'white' | 'light'
 /** One designed band of a page (see apps/cms/src/fields/pageBlocks.ts). Paragraph text may hold **bold**. */
 export type PageBlock =
   | { type: 'textImage'; kicker: string; title: string; paragraphs: string[]; images: Img[]; imageSide: 'left' | 'right'; background: Bg; buttonLabel: string; buttonHref: string }
   | { type: 'iconList'; kicker: string; title: string; img: Img | null; imageSide: 'left' | 'right'; background: Bg; items: { title: string; text: string }[] }
-  | { type: 'magazine'; kicker: string; title: string; paragraphs: string[]; issue: Issue }
+  | { type: 'magazine'; kicker: string; title: string; paragraphs: string[]; issue: Issue; recent: RecentIssue[] }
   | { type: 'postGrid'; kicker: string; title: string; posts: Card[]; buttonLabel: string; buttonHref: string; background: Bg }
   | { type: 'videoGrid'; kicker: string; title: string; videos: { id: string; title: string }[]; buttonLabel: string; buttonHref: string; background: Bg }
   | { type: 'authors'; kicker: string; title: string; people: (AuthorInfo & { count: number })[] }

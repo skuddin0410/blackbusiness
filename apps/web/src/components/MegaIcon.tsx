@@ -163,7 +163,8 @@ const P: Record<string, ReactNode> = {
 /** An icon for a menu link, picked from its label (CMS menus carry no icon per link). */
 const LINK_ICONS: [RegExp, string][] = [
   [/how[- ]to/i, 'steps'],
-  [/interview|podcast|listen/i, 'mic'],
+  [/interview/i, 'pen'],
+  [/podcast|listen/i, 'mic'],
   [/contract|procure|tender/i, 'pen'],
   [/program|organi[sz]ation/i, 'landmark'],
   [/invest|capital/i, 'growth'],

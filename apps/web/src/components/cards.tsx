@@ -27,12 +27,8 @@ export const Card = ({ p }: { p: CardData }) => (
       <h3 className="clamp3">{p.title}</h3>
       <p className="clamp3">{p.excerpt}</p>
       <span className="byline">
-        <span className="av">{initial(p.author)}</span>
-        <span className="who">
-          <b>{p.author}</b>
-          <span className="meta">
-            {p.date} · {p.minutes} min read
-          </span>
+        <span className="meta">
+          {p.date} · {p.minutes} min read
         </span>
         <span className="go">
           <Arrow />

@@ -14,7 +14,7 @@ layout: "post.njk"
 ---
 <iframe height="200px" src="https://player.simplecast.com/3a0883be-d0ea-48eb-a708-0dc603379d53?dark=false" width="100%"></iframe>
 <p>Welcome to the Black Business Podcast, powered by CanadianSME. Today, we’re exploring the strategic evolution of personalized brand styling, decentralized product placement, and equitable workforce representation in the creative economy. In 2026, building a recognizable image requires intentional, life-stage-aligned wardrobe architecture that drives confidence and measurable community impact.</p>
-<p>Joining us is <strong><a href="https://www.linkedin.com/in/ceecee-chilanga/">Chanda “CeeCee” Chilanga</a>, Founder and CEO of</strong> <strong><a href="https://detogel988.com/register">Dapper Style Mint</a></strong>. CeeCee is a strategic marketing leader, on-air lifestyle expert, and fashion entrepreneur who scaled her self-funded venture into a premier styling agency. Her work has been featured on CTV, Netflix, billboard campaigns, and in The Globe and Mail.</p>
+<p>Joining us is <strong><a href="https://www.linkedin.com/in/ceecee-chilanga/">Chanda “CeeCee” Chilanga</a>, Founder and CEO of</strong> <strong>Dapper Style Mint</strong>. CeeCee is a strategic marketing leader, on-air lifestyle expert, and fashion entrepreneur who scaled her self-funded venture into a premier styling agency. Her work has been featured on CTV, Netflix, billboard campaigns, and in The Globe and Mail.</p>
 <p><strong>Key Highlights</strong></p>
 <ol>
 <li><strong>Strategic Styling:</strong> How personalized wardrobe architecture fuels personal and professional growth.</li>

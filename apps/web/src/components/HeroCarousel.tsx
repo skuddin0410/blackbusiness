@@ -43,19 +43,10 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       <div className="cs-slides">
         {slides.map((s, i) => (
           <div key={s.name} className={i === now ? 'cs-slide on' : 'cs-slide'} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.name}`} inert={i !== now}>
-            <picture>
-              {i === 0 || seen ? (
-                <>
-                  <source media="(max-width: 860px)" srcSet={`${s.image}-mobile.webp`} width={900} height={941} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${s.image}.webp`} alt={`${s.name}, ${s.role}`} width={1672} height={941} fetchPriority={i === 0 ? 'high' : 'low'} decoding="async" />
-                </>
-              ) : null}
-            </picture>
             <div className="wrap cs-in">
               <div className="cs-text" {...hold}>
                 <p className="cs-k">
-                  Cover story <i /> {s.month} 2026
+                  On the front page <i /> {s.month} 2026
                 </p>
                 <h2>
                   <Title text={s.title} />
@@ -66,14 +57,23 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 </p>
                 <p className="cs-t">{s.text}</p>
                 <div className="cs-btns">
-                  <a className="btn" href={s.story} aria-label={`Read the interview with ${s.name}`}>
-                    Read the interview <Arrow />
+                  <a className="btn" href={`${s.issue}&page=${s.page}`} target="_blank" rel="noopener" aria-label={`Read the ${s.name} article in the ${s.month} magazine`}>
+                    Read it in the magazine <Arrow />
                   </a>
-                  <a className="btn line" href={s.issue} target="_blank" rel="noopener">
-                    Read the {s.month} issue
+                  <a className="btn line" href={s.story} aria-label={`Read the article: ${s.name}`}>
+                    Read the article
                   </a>
                 </div>
               </div>
+              <a className="cs-cover" href={s.issue} target="_blank" rel="noopener">
+                {i === 0 || seen ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={s.cover} alt={`Front page of Black Business Magazine, ${s.month} 2026, with ${s.name}`} width={800} height={1035} fetchPriority={i === 0 ? 'high' : 'low'} />
+                ) : null}
+                <span>
+                  Issue No. {s.issueNo} · {s.month} 2026
+                </span>
+              </a>
             </div>
           </div>
         ))}
