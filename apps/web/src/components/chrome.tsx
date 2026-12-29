@@ -119,15 +119,7 @@ export const Footer = ({ c }: { c: ChromeData }) => (
 /** Newsletter box and topic list (and an advert, only when one is set in the CMS) beside articles and on the homepage. */
 export const Sidebar = ({ c }: { c: ChromeData }) => (
   <aside className="side">
-    <div className="sticky">
-      {c.ads.sidebar.img ? (
-        <div style={{ marginBottom: 22 }}>
-          <div className="adlabel">Advertisement</div>
-          <a className="adimg" href={c.ads.sidebar.href || '/advertise-with-us/'} rel="sponsored noopener" target="_blank">
-            <Pic img={c.ads.sidebar.img} alt={c.ads.sidebar.alt} />
-          </a>
-        </div>
-      ) : null}
+    <div className={c.ads.sidebar.img ? undefined : 'sticky'}>
       <div className="brief">
         <h3>{c.newsletter.title}</h3>
         <p>{c.newsletter.text}</p>
@@ -149,5 +141,13 @@ export const Sidebar = ({ c }: { c: ChromeData }) => (
         </div>
       ) : null}
     </div>
+    {c.ads.sidebar.img ? (
+      <div className="sticky sidead">
+        <div className="adlabel">Advertisement</div>
+        <a className="adimg" href={c.ads.sidebar.href || '/advertise-with-us/'} rel="sponsored noopener" target="_blank">
+          <Pic img={c.ads.sidebar.img} alt={c.ads.sidebar.alt} />
+        </a>
+      </div>
+    ) : null}
   </aside>
 )
