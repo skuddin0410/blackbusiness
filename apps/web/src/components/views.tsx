@@ -5,7 +5,10 @@ import { absolute, ld, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 import { Arrow, Card, initial, newTab, Pic, Rich } from './cards'
 import { Sidebar } from './chrome'
-import { CopyLink, Episode, Form, Orgs } from './client'
+import { CopyLink, Episode, Form, FormEmbed, Orgs } from './client'
+
+/** "Contact Us(Black Business Magazine)" on forms.canadiansme.ca. Its questions, look and recipients are managed there. */
+const CONTACT_FORM = 'fo-etnaidzkjrus'
 
 const monogram = (name: string) =>
   (/^SK\b/i.test(name) ? 'SK' : name.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('')).toUpperCase()
@@ -197,8 +200,8 @@ export const List = ({ d }: { d: ListData }) => (
       </div>
     ) : d.posts.length ? (
       <div className="g4" style={{ marginBottom: 12 }}>
-        {d.posts.map((p) => (
-          <Card key={p.id} p={p} />
+        {d.posts.map((p, n) => (
+          <Card key={p.id} p={p} eager={n < 8} />
         ))}
       </div>
     ) : (
@@ -310,29 +313,12 @@ const Block = ({ b }: { b: PageBlock }) => {
                   <a className="btn" href={b.issue.url} {...newTab(b.issue.url)}>
                     Read the {b.issue.month || 'latest'} issue <Arrow />
                   </a>
-                  <a className="btn line" href="/subscription/">
-                    Subscribe Free
+                  <a className="btn line" href="/magazine/">
+                    See all issues
                   </a>
                 </div>
               </div>
             </div>
-            {b.recent.length > 1 ? (
-              <>
-                <h3 className="magmore">More issues</h3>
-                <div className="magrow">
-                  {b.recent
-                    .filter((x) => x.url !== b.issue.url)
-                    .slice(0, 6)
-                    .map((x) => (
-                      <a key={x.url} href={x.url} {...newTab(x.url)}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={x.cover} alt={`Front page, ${x.month}`} loading="lazy" />
-                        <span>{x.month}</span>
-                      </a>
-                    ))}
-                </div>
-              </>
-            ) : null}
           </div>
         </section>
       )
@@ -439,7 +425,7 @@ const Block = ({ b }: { b: PageBlock }) => {
       )
     case 'contact':
       return sec(
-        <div className="contact">
+        <div className="contact full">
           <div>
             {b.title ? <h2>{b.title}</h2> : null}
             <dl>
@@ -453,26 +439,7 @@ const Block = ({ b }: { b: PageBlock }) => {
               ))}
             </dl>
           </div>
-          <div className="box">
-            {b.formTitle ? <h2>{b.formTitle}</h2> : null}
-            <Form type="contact" className="fields" thanks="Thank you. Your message is on its way to our team.">
-              <label>
-                Your name
-                <input name="name" required autoComplete="name" />
-              </label>
-              <label>
-                Email
-                <input type="email" name="email" required autoComplete="email" />
-              </label>
-              <label>
-                Message
-                <textarea name="message" rows={6} required />
-              </label>
-              <button className="btn" type="submit">
-                Send message
-              </button>
-            </Form>
-          </div>
+          <FormEmbed form={CONTACT_FORM} title={b.formTitle || 'Contact form'} />
         </div>,
       )
   }

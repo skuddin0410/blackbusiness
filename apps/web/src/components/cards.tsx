@@ -17,10 +17,10 @@ export const Pic = ({ img, alt, eager }: { img: Img | null; alt?: string; eager?
 export const initial = (s: string) => (s || '?').trim().charAt(0).toUpperCase()
 
 /** Story card used in every grid. */
-export const Card = ({ p }: { p: CardData }) => (
+export const Card = ({ p, eager }: { p: CardData; eager?: boolean }) => (
   <a className="scard" href={p.href}>
     <span className="thumb">
-      <Pic img={p.img} />
+      <Pic img={p.img} eager={eager} />
       {p.cat ? <span className="pill">{p.cat}</span> : null}
     </span>
     <span className="body">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import type { ReactNode } from 'react'
+import { preconnect } from 'react-dom'
 
 import { Footer, Header, NewsletterBar } from '@/components/chrome'
 import { Icons } from '@/components/Icons'
@@ -33,6 +34,8 @@ const PIXEL_ID = (process.env.META_PIXEL_ID || '').trim()
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const c = await getChrome()
+  // Pictures come from Supabase: open that connection before the page asks for the first one.
+  for (const u of new Set([c.ads.banner.img?.src, c.ads.sidebar.img?.src, c.issue.cover, process.env.SUPABASE_URL].flatMap((x) => (x?.startsWith('https://') ? [new URL(x).origin] : [])))) preconnect(u)
   const org = {
     '@context': 'https://schema.org',
     '@graph': [

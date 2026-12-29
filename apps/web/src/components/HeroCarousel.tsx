@@ -57,7 +57,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 </p>
                 <p className="cs-t">{s.text}</p>
                 <div className="cs-btns">
-                  <a className="btn" href={`${s.issue}&page=${s.page}`} target="_blank" rel="noopener" aria-label={`Read the ${s.name} article in the ${s.month} magazine`}>
+                  <a className="btn" href={`${s.issue}#page-${s.page}`} aria-label={`Read the ${s.name} article in the ${s.month} magazine`}>
                     Read it in the magazine <Arrow />
                   </a>
                   <a className="btn line" href={s.story} aria-label={`Read the article: ${s.name}`}>
@@ -65,7 +65,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   </a>
                 </div>
               </div>
-              <a className="cs-cover" href={s.issue} target="_blank" rel="noopener">
+              <a className="cs-cover" href={s.issue}>
                 {i === 0 || seen ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={s.cover} alt={`Front page of Black Business Magazine, ${s.month} 2026, with ${s.name}`} width={800} height={1035} fetchPriority={i === 0 ? 'high' : 'low'} />

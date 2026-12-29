@@ -369,3 +369,78 @@ export function Orgs({ items }: { items: DirectoryData['items'] }) {
     </>
   )
 }
+
+const FORMS = 'https://forms.canadiansme.ca'
+/** A form from CSME Forms, shown with its own embed script (it sets the height by itself). */
+export function FormEmbed({ form, title }: { form: string; title: string }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const s = document.createElement('script')
+    s.src = `${FORMS}/embed.js`
+    s.async = true
+    s.onerror = () => setSlow(true)
+    document.body.append(s)
+    return () => s.remove()
+  }, [])
+  const link = (
+    <a href={`${FORMS}/f/${form}`} target="_blank" rel="noopener">
+      Open the form in a new tab
+    </a>
+  )
+  return (
+    <section className="formembed" aria-label={title}>
+      <div data-csme-form={form} />
+      <noscript>{link}</noscript>
+      <p className="meta">{slow ? <>The form could not load here. {link}.</> : <>Form not showing? {link}.</>}</p>
+    </section>
+  )
+}
+
+/** The magazine reader inside this website. Zoom and page buttons are in the reader's own bar. */
+export function IssueReader({ embed, reader, month }: { embed: string; reader: string; month: string }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [src, setSrc] = useState('')
+  const [full, setFull] = useState(false)
+  /** iPhones have no full-screen mode for pages: there the reader fills the window instead. */
+  const [fill, setFill] = useState(false)
+  useEffect(() => {
+    const page = Number(/^#page-(\d{1,3})$/.exec(location.hash)?.[1]) || 0
+    setSrc(page > 1 ? `${embed}&page=${page}` : embed)
+    if (page > 1) box.current?.scrollIntoView({ block: 'start' })
+    const change = () => setFull(document.fullscreenElement === box.current)
+    document.addEventListener('fullscreenchange', change)
+    return () => document.removeEventListener('fullscreenchange', change)
+  }, [embed])
+  useEffect(() => {
+    if (!fill) return
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setFill(false)
+    document.documentElement.style.overflow = 'hidden'
+    window.addEventListener('keydown', esc)
+    return () => {
+      document.documentElement.style.overflow = ''
+      window.removeEventListener('keydown', esc)
+    }
+  }, [fill])
+  const on = full || fill
+  const toggle = () => {
+    if (fill) return setFill(false)
+    if (document.fullscreenElement) return void document.exitFullscreen()
+    if (!box.current?.requestFullscreen) return setFill(true)
+    box.current.requestFullscreen().catch(() => setFill(true))
+  }
+  return (
+    <div className={`ireader${on ? ' on' : ''}${fill ? ' fill' : ''}`} ref={box} id="read">
+      <div className="ir-bar">
+        <span>{month}</span>
+        <span className="ir-tip">Press Zoom to enlarge a page</span>
+        <button type="button" className="btn sm" onClick={toggle} aria-pressed={on}>
+          {on ? 'Close full page' : 'Full page view'}
+        </button>
+      </div>
+      {src ? <iframe src={src} title={`Black Business Magazine, ${month}`} allow="fullscreen; clipboard-write" allowFullScreen /> : <div className="ir-wait" />}
+      <noscript>
+        <a href={reader}>Read this issue</a>
+      </noscript>
+    </div>
+  )
+}

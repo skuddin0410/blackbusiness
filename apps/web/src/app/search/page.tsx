@@ -27,8 +27,8 @@ export default async function Search({ searchParams }: Props) {
               {d.total} {d.total === 1 ? 'result' : 'results'} for “{q}”{d.total ? '' : '. Try a shorter or different word.'}
             </p>
             <div className="g4">
-              {d.posts.map((p) => (
-                <Card key={p.id} p={p} />
+              {d.posts.map((p, n) => (
+                <Card key={p.id} p={p} eager={n < 8} />
               ))}
             </div>
             <Pager d={d} query={q} />

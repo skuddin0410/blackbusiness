@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { isReaderFile, readerEmbed, readerLibrary, readerLink, readerMonth, readerSlug } from '../../utilities/reader'
+import { issueNumber, issuePath, isReaderFile, readerEmbed, readerLibrary, readerLink, readerMonth, readerSlug } from '../../utilities/reader'
 
 const SLUG = 'she-and-success-she-and-success-business-magazine-december-2026-0f41'
 
@@ -33,4 +33,10 @@ test('only the reader’s own public storage is downloaded', () => {
   assert.ok(!isReaderFile('https://sjxxehyzetahrlocnwet.supabase.co/rest/v1/issues'))
   assert.ok(!isReaderFile('http://sjxxehyzetahrlocnwet.supabase.co/storage/v1/object/public/covers/a.jpg'))
   assert.ok(!isReaderFile('https://evil.example/storage/v1/object/public/covers/a.jpg'))
+})
+
+test('issue pages: address and number as printed on the covers', () => {
+  assert.equal(issuePath({ title: 'CanadianSME Black Business Magazine December- 2026', issue_date: '2026-12-21' }), '/magazine/december-2026/')
+  assert.equal(issuePath({ title: 'Special', issue_date: null }), '')
+  assert.deepEqual(['February 2026', 'September 2026', 'November 2026', 'December 2026', 'January 2027', ''].map(issueNumber), [1, 8, 10, 11, 12, 0])
 })

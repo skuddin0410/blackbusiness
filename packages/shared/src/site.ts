@@ -108,15 +108,18 @@ export type ListData = {
   basePath: string
 }
 
-/** An issue of the magazine on read.canadiansme.ca. */
-export type RecentIssue = { month: string; url: string; cover: string }
+/** An issue in the magazine archive (/magazine/). `url` is its page on this website. */
+export type RecentIssue = { slug: string; month: string; number: number; url: string; cover: string; paragraphs: string[]; pages: number }
+export type MagazineData = { issues: RecentIssue[] }
+/** One issue's page. `embed` is the reader's address for an iframe, `reader` the same issue on read.canadiansme.ca. */
+export type MagazineIssueData = { issue: RecentIssue & { embed: string; reader: string }; newer: RecentIssue | null; older: RecentIssue | null }
 
 type Bg = 'white' | 'light'
 /** One designed band of a page (see apps/cms/src/fields/pageBlocks.ts). Paragraph text may hold **bold**. */
 export type PageBlock =
   | { type: 'textImage'; kicker: string; title: string; paragraphs: string[]; images: Img[]; imageSide: 'left' | 'right'; background: Bg; buttonLabel: string; buttonHref: string }
   | { type: 'iconList'; kicker: string; title: string; img: Img | null; imageSide: 'left' | 'right'; background: Bg; items: { title: string; text: string }[] }
-  | { type: 'magazine'; kicker: string; title: string; paragraphs: string[]; issue: Issue; recent: RecentIssue[] }
+  | { type: 'magazine'; kicker: string; title: string; paragraphs: string[]; issue: Issue }
   | { type: 'postGrid'; kicker: string; title: string; posts: Card[]; buttonLabel: string; buttonHref: string; background: Bg }
   | { type: 'videoGrid'; kicker: string; title: string; videos: { id: string; title: string }[]; buttonLabel: string; buttonHref: string; background: Bg }
   | { type: 'authors'; kicker: string; title: string; people: (AuthorInfo & { count: number })[] }

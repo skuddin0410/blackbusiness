@@ -9,9 +9,9 @@
 import { sql } from '@payloadcms/db-postgres'
 import type { Endpoint, Payload, PayloadRequest, Where } from 'payload'
 
-import type { Ad, AdvertiseData, AuthorInfo, Card, ChromeData, DirectoryData, EventItem, EventsData, HomeData, Issue, Link, ListData, ListKind, MenuItem, PageBlock, PageData, PostData, RecentIssue, Resolved, SitemapEntry, Topic } from '@blackbusiness/shared'
+import type { Ad, AdvertiseData, AuthorInfo, Card, ChromeData, DirectoryData, EventItem, EventsData, HomeData, Issue, Link, ListData, ListKind, MagazineData, MagazineIssueData, MenuItem, PageBlock, PageData, PostData, RecentIssue, Resolved, SitemapEntry, Topic } from '@blackbusiness/shared'
 import { lexicalToHtml } from '@blackbusiness/shared'
-import { latestReaderIssue, readerEmbed, readerIssue, readerIssues, readerLibrary, readerLink, readerMonth, readerSlug } from '../utilities/reader'
+import { archiveIssues, issueNumber, issuePath, latestReaderIssue, READER_PUBLICATION, readerEmbed, readerIssue, readerLibrary, readerLink, readerMonth, readerSlug } from '../utilities/reader'
 import { getServerURL, getSiteURL } from '../utilities/revalidate'
 import { sanitizeHtml } from '../utilities/sanitizeHtml'
 import { articleParts, card, catsOf, cleanExcerpt, fmtShort, img, leadFor, menuCategories, obj, rows, seoFor, playerIn, str, type Doc } from './common'
@@ -104,14 +104,22 @@ async function issueFor(pinned: string): Promise<Issue> {
   const slug = readerSlug(pinned)
   if (pinned && !slug) return { url: pinned, embed: pinned, month: '', cover: '', title: '' }
   const i = slug ? await readerIssue(slug).catch(() => null) : await latestReaderIssue()
-  if (i) return { url: readerLink(i.slug), embed: readerEmbed(readerLink(i.slug)), month: readerMonth(i), cover: str(i.cover_url), title: str(i.cover_story_title || i.title) }
+  if (i) return { url: (i.publication === READER_PUBLICATION && issuePath(i)) || readerLink(i.slug), embed: readerEmbed(readerLink(i.slug)), month: readerMonth(i), cover: str(i.cover_url), title: str(i.cover_story_title || i.title) }
   return { url: slug ? readerLink(slug) : readerLibrary(), embed: slug ? readerEmbed(readerLink(slug)) : '', month: '', cover: '', title: '' }
 }
 
-/** The newest issues with a cover, for the row of covers. */
-async function recentIssues(): Promise<RecentIssue[]> {
-  const list = await readerIssues(9).catch(() => [])
-  return list.filter((i) => i.issue_date && i.cover_url).map((i) => ({ month: readerMonth(i), url: readerLink(i.slug), cover: str(i.cover_url) }))
+/** The archive: one entry per month, newest first. */
+async function magazineIssues(): Promise<(RecentIssue & { readerSlug: string })[]> {
+  const seen = new Set<string>()
+  return (await archiveIssues()).flatMap((i) => {
+    const url = issuePath(i)
+    if (!url || seen.has(url)) return []
+    seen.add(url)
+    const month = readerMonth(i)
+    // Descriptions copied from the PDF have a line break in the middle of sentences.
+    const paragraphs = str(i.description).split(/\n\s*\n/).map((t) => t.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean)
+    return [{ slug: url.split('/')[2], month, number: issueNumber(month), url, cover: str(i.cover_url), paragraphs, pages: Number(i.page_count) || 0, readerSlug: i.slug }]
+  })
 }
 
 /** The main menu. A drop-down's card shows the picked article, else the newest one from the categories it links to. */
@@ -203,7 +211,7 @@ async function pageBlocks(payload: Payload, list: unknown, base: string): Promis
         out.push({ type: 'iconList', ...common, img: img(b.image, base, 'large'), imageSide: side(b.imageSide), background: bg(b.background), items: rows<Doc>(b.items).map((i) => ({ title: str(i.title), text: str(i.text) })) })
         break
       case 'magazine':
-        out.push({ type: 'magazine', ...common, paragraphs: paras(b.body), issue: await issueFor(str(b.url) || str((await global(payload, 'site-settings', 0)).issueUrl)), recent: await recentIssues() })
+        out.push({ type: 'magazine', ...common, paragraphs: paras(b.body), issue: await issueFor(str(b.url) || str((await global(payload, 'site-settings', 0)).issueUrl)) })
         break
       case 'postGrid': {
         const ids = idsOf(b.categories)
@@ -554,10 +562,19 @@ export const siteEndpoints: Endpoint[] = [
     return json(out)
   }),
 
+  ep('magazine', async () => json({ issues: (await magazineIssues()).map(({ readerSlug: _, ...i }) => i) } satisfies MagazineData)),
+  ep('magazine-issue', async (req) => {
+    const list = await magazineIssues()
+    const at = list.findIndex((i) => i.slug === str(req.query?.slug))
+    if (at < 0) return notFound('Issue')
+    const { readerSlug: rs, ...issue } = list[at]
+    return json({ issue: { ...issue, reader: readerLink(rs), embed: readerEmbed(readerLink(rs)) }, newer: list[at - 1] || null, older: list[at + 1] || null } satisfies MagazineIssueData)
+  }),
+
   ep('sitemap', async (req) => {
     const p = req.payload
     const { site } = ctx()
-    const out: SitemapEntry[] = ['/', '/latest/', '/events/', '/advertise-with-us/'].map((x) => ({ loc: `${site}${x}` }))
+    const out: SitemapEntry[] = ['/', '/latest/', '/magazine/', '/events/', '/advertise-with-us/'].map((x) => ({ loc: `${site}${x}` }))
     const add = (path: string, lastmod?: unknown) => out.push({ loc: `${site}${path}`, ...(lastmod ? { lastmod: str(lastmod) } : {}) })
     const [posts, pages, dirs, cats, tags, authors] = await Promise.all([
       p.find({ collection: 'posts', where: published, limit: 5000, depth: 0, pagination: false, select: { slug: true, updatedAt: true, contentUpdatedAt: true, meta: true, categories: true, tags: true, authors: true }, sort: '-publishedAt', ...PUBLIC }),
@@ -570,6 +587,7 @@ export const siteEndpoints: Endpoint[] = [
     const used = (key: string) => new Set((posts.docs as Doc[]).flatMap((d) => idsOf(d[key]).map(String)))
     const [c, t, a] = [used('categories'), used('tags'), used('authors')]
     for (const d of posts.docs as Doc[]) if (!obj(d.meta)?.noIndex) add(`/${str(d.slug)}/`, d.contentUpdatedAt || d.updatedAt)
+    for (const i of await magazineIssues().catch(() => [])) add(i.url)
     for (const d of pages.docs as Doc[]) if (!obj(d.meta)?.noIndex) add(`/${str(d.slug)}/`, d.updatedAt)
     for (const d of dirs.docs as Doc[]) add(`/${str(d.slug)}/`, d.updatedAt)
     // Only lists that have articles: empty lists are thin pages for Google.

@@ -131,12 +131,12 @@ export default async function Home() {
 
       <section className="wrap sec">
         <div className="band">
-          <div>
+          <div className="band-t">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.logo?.src || LOGO} alt="" width={200} height={49} style={{ width: 200 }} loading="lazy" />
+            <img src={c.logo?.src || LOGO} alt="" width={200} height={49} loading="lazy" />
             <h2>{h.band.title}</h2>
             <p>{h.band.text}</p>
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <div className="cs-btns">
               <a className="btn" href="/subscription/">
                 Subscribe free <Arrow />
               </a>
@@ -146,8 +146,14 @@ export default async function Home() {
             </div>
           </div>
           <div className="logo-tile">
+            {issue.cover ? (
+              <a href={issue.url} {...newTab(issue.url)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={issue.cover} alt={`Front page of Black Business Magazine${issue.month ? `, ${issue.month}` : ''}`} width={800} height={1035} loading="lazy" />
+              </a>
+            ) : null}
             <div className="tag">{h.band.tag}</div>
-            <p style={{ margin: '16px 0 0', fontSize: 15 }}>{h.band.note}</p>
+            <p>{h.band.note}</p>
           </div>
         </div>
       </section>
@@ -209,8 +215,8 @@ export default async function Home() {
               <a className="btn" href={issue.url} {...newTab(issue.url)}>
                 Read the latest issue
               </a>
-              <a className="btn line" href="/subscription/">
-                Subscribe free
+              <a className="btn line" href="/magazine/">
+                See all issues
               </a>
             </div>
           </div>
@@ -241,7 +247,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap sec g3">
+      <section className="wrap sec duo">
         <div className="box podbox">
           <h2>Podcast</h2>
           {h.podcast ? (
@@ -260,24 +266,6 @@ export default async function Home() {
           ) : null}
           <a className="btn" href="/podcast/">
             Watch and listen
-          </a>
-        </div>
-        <div className="box">
-          <h2>Events</h2>
-          {h.events.length ? (
-            h.events.map((e) => (
-              <a className="evmini" key={e.id} href="/events/">
-                <span className="meta">
-                  {e.date} · {e.city}
-                </span>
-                <b>{e.title}</b>
-              </a>
-            ))
-          ) : (
-            <p>New events will be announced here soon.</p>
-          )}
-          <a className="btn" href="/events/">
-            See events
           </a>
         </div>
         <div className="box" style={{ background: 'var(--dark)', color: '#fff', borderColor: 'var(--dark)' }}>

@@ -43,11 +43,16 @@ export const Header = ({ c }: { c: ChromeData }) => (
           <Logo c={c} />
         </a>
         <Menu items={c.menu} />
-        <a className="hsearch" href="/search/" aria-label="Search the site">
+        <form className="hsearch" action="/search/" role="search">
+          <svg className="icon" aria-hidden="true">
+            <use href="#i-search" />
+          </svg>
+          <input type="search" name="q" placeholder="Search stories, people, topics" aria-label="Search the site" required />
+        </form>
+        <a className="hsearch-m" href="/search/" aria-label="Search the site">
           <svg className="icon">
             <use href="#i-search" />
           </svg>
-          <span className="hs-t">Search</span>
         </a>
         <a className="btn sm hide-sm" href="/advertise-with-us/">
           Advertise With Us

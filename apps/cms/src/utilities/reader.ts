@@ -78,9 +78,9 @@ const get = async (query: string): Promise<ReaderIssue[]> => {
 export const readerIssue = async (slug: string): Promise<ReaderIssue | null> =>
   (await get(`slug=eq.${encodeURIComponent(slug)}&limit=1`))[0] ?? null
 
-/** This website's published, listed issues, newest first. */
+/** This website's published, listed issues, newest first. Undated ones are uploads that are not ready (or duplicates). */
 export const readerIssues = (limit = 24): Promise<ReaderIssue[]> =>
-  get(`unlisted=eq.false&publications.slug=eq.${encodeURIComponent(READER_PUBLICATION)}&order=issue_date.desc.nullslast&limit=${Math.max(1, Math.min(100, limit))}`)
+  get(`unlisted=eq.false&issue_date=not.is.null&publications.slug=eq.${encodeURIComponent(READER_PUBLICATION)}&order=issue_date.desc.nullslast&limit=${Math.max(1, Math.min(100, limit))}`)
 
 // The homepage asks on every render, so the newest issue is remembered for 5 minutes.
 let latest: { at: number; issue: ReaderIssue | null } | null = null
@@ -116,4 +116,28 @@ export const isReaderFile = (url: unknown): url is string => {
   } catch {
     return false
   }
+}
+
+/** The issue's page on this website: "December 2026" -> /magazine/december-2026/. Empty when the month is unknown. */
+export const issuePath = (i: Pick<ReaderIssue, 'title' | 'issue_date'>): string => {
+  const m = readerMonth(i)
+  return m ? `/magazine/${m.toLowerCase().replace(/\s+/g, '-')}/` : ''
+}
+/** Issue number as printed on the covers. The magazine is monthly and No. 1 is February 2026 (No. 8 September, No. 11 December). */
+export const issueNumber = (month: string): number => {
+  const [name, year] = month.split(' ')
+  const at = MONTHS.indexOf(name)
+  return at < 0 ? 0 : Math.max(0, (Number(year) - 2026) * 12 + at)
+}
+
+let archive: { at: number; list: ReaderIssue[] } | null = null
+/** All issues for the archive (cached 5 minutes; the last known list is kept if the reader can't be reached). */
+export const archiveIssues = async (): Promise<ReaderIssue[]> => {
+  if (archive && Date.now() - archive.at < 5 * 60_000) return archive.list
+  try {
+    archive = { at: Date.now(), list: await readerIssues(100) }
+  } catch (e) {
+    if (!archive) throw e
+  }
+  return archive!.list
 }

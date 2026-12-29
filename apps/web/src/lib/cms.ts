@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { AdvertiseData, ChromeData, DirectoryData, EventsData, HomeData, ListData, ListKind, PageData, PostData, Resolved, SitemapEntry } from '@blackbusiness/shared'
+import type { AdvertiseData, ChromeData, DirectoryData, EventsData, HomeData, ListData, ListKind, PageData, PostData, Resolved, SitemapEntry, MagazineData, MagazineIssueData } from '@blackbusiness/shared'
 import { cache } from 'react'
 
 /**
@@ -59,6 +59,8 @@ export const getDirectory = cache((slug: string) => maybe(site<DirectoryData>('d
 export const getList = cache((kind: ListKind, slug: string, page: number, q?: string) => maybe(site<ListData>('list', { kind, slug, page, q })))
 export const getEvents = cache(() => site<EventsData>('events'))
 export const getAdvertise = cache(() => site<AdvertiseData>('advertise'))
+export const getMagazine = cache(() => site<MagazineData>('magazine'))
+export const getIssue = cache((slug: string) => maybe(site<MagazineIssueData>('magazine-issue', { slug })))
 export const getUpload = (path: string) => maybe(site<{ url: string }>('upload', { path }))
 export const resolve = cache((slug: string) => site<Resolved>('resolve', { slug, path: `/${slug}/` }))
 export const getSitemap = () => site<{ entries: SitemapEntry[] }>('sitemap')
