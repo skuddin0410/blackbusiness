@@ -146,3 +146,5 @@ h1,h2,h3,h4,.disp{letter-spacing:-.015em}
 @media (max-width:640px){.ticker .it img{width:64px;height:auto}.ticker .it{gap:12px}}
 @media (max-width:960px){.topbar a,.topbar b{white-space:nowrap}}
 @media (max-width:960px) and (min-width:641px){.magtop{grid-template-columns:260px minmax(0,1fr);gap:36px}}
+.mm-pick,.mm-pick:hover{background:var(--dark)!important;box-shadow:none!important;border-radius:0!important}
+.mm-pick:before,.mm-pick:after{background-image:none}
