@@ -266,7 +266,6 @@ const pages: { slug: string; title: string; description: string; blocks: () => P
         blockType: 'contact',
         formTitle: 'Contact Form',
         lines: [
-          { label: 'SK Uddin, Founder', value: 'sk@canadiansme.ca' },
           { label: 'Raoof', value: '+1 437 778 4446 / raoof@canadiansme.ca' },
           { label: 'General Inquiry', value: 'amanda@canadiansme.ca' },
           { label: 'Email', value: 'info@blackbusinessmagazine.ca' },
